@@ -1636,6 +1636,79 @@
 }
 
 
+/* Lissajous 检查器编辑器：图表外观复用 ui/lissajous.module.css，根壳与标题复用
+   shell.module.css，这里只声明越界提示与图例。 */
+
+/* 越界提示标记：压在图上，用危险色标出越出量程的信号缺陷。 */
+.alert-249de14 {
+  background: var(--color-background-0);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-0);
+  color: var(--color-danger);
+  font-size: var(--font-size-4);
+}
+
+/* 两行图例：第一行音频轨迹、第二行控制轨迹，说明两条轨迹共用的坐标系。 */
+.legend-249de14 {
+  color: var(--color-content-1);
+  font-size: var(--font-size-4);
+}
+
+
+/* Lissajous 李萨如图视图：主题变量与 SVG 呈现属性。几何与布局由 lissajous.rs 的 css-style
+   下发。根 `<svg>` 自身承担边框与裁切：越界点画到视口外由 `overflow: hidden` 截断。 */
+
+.lissajous_chart-7661b97 {
+  background: var(--color-background-0);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  box-shadow: inset 0 1px 4px var(--color-background-0);
+  overflow: hidden;
+}
+
+.lissajous_center-7661b97 {
+  stroke: var(--color-border);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.lissajous_audio-7661b97 {
+  fill: none;
+  filter: drop-shadow(0 0 3px var(--color-accent-0));
+  stroke: var(--color-accent-1);
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.lissajous_control-7661b97 {
+  fill: none;
+  stroke: var(--color-accent-2);
+  stroke-dasharray: 2 3;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* Lissajous 迷你面板：图表外观复用 ui/lissajous.module.css，这里只声明面板边框与越界提示。 */
+
+.lissajous-42ba1af {
+  border-top: var(--width-border) solid var(--color-border);
+  color: var(--color-content-0);
+}
+
+/* 越界提示标记：压在图上，用危险色标出越出量程的信号缺陷。 */
+.alert-42ba1af {
+  background: var(--color-background-0);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-0);
+  color: var(--color-danger);
+  font-size: var(--font-size-4);
+}
+
+
 /* Meter 双声道电平条与削波指示：主题变量，以及 `css-style` 无法表达的
    `overflow`、`transition`（须与 `prefers-reduced-motion` 同处）。布局见 meter.rs。 */
 
@@ -1926,7 +1999,6 @@
 }
 
 .title-2f67a79 {
-  flex-grow: 1;
   font-family: var(--font);
   font-size: var(--font-size-3);
   overflow: hidden;
@@ -2002,48 +2074,52 @@
 }
 
 /* ---------- 端口 ---------- */
-/* 端口圆点：四种信号各是一个完备类，元素只挂其中一个。
-   圆角（50%）由 port.rs 的类型化样式下发；描边、光晕与过渡留在样式表。 */
+/* 端口圆点：四种信号各是一个完备类，元素只挂其中一个。圆角（50%）、定位、尺寸、cursor
+   与光晕阴影由 port.rs 的类型化样式下发；这里保留主题取色、描边与过渡。
+   光晕由独立子元素 .port_glow 承载，其几何与 `box-shadow` 同样由 port.rs 下发，圆点本身
+   不再有随律动变化的阴影。 */
 .port_audio-2f67a79,
 .port_control-2f67a79,
 .port_event-2f67a79,
 .port_note-2f67a79 {
   border: 2px solid var(--color-background-0);
-  box-shadow: 0 0 4px var(--color-background-0);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  transition: transform 160ms ease;
 
   /* 端口连线是拖拽操作：避免浏览器抢占手势 */
   touch-action: none;
 }
 
+/* 圆点的 color 同时是光晕层继承的 currentColor：事件圆点保持 --color-accent-0，
+   光晕改用 --color-accent-1，避免深色光晕在卡片背景上不可见。 */
 .port_audio-2f67a79 {
   background: var(--color-accent-1);
-  box-shadow:
-    0 0 5px var(--color-accent-1),
-    inset 0 1px 1px var(--color-content-2);
+  box-shadow: inset 0 1px 1px var(--color-content-2);
+  color: var(--color-accent-1);
 }
 
 .port_control-2f67a79 {
   background: var(--color-accent-2);
-  box-shadow:
-    0 0 5px var(--color-accent-2),
-    inset 0 1px 1px var(--color-content-2);
+  box-shadow: inset 0 1px 1px var(--color-content-2);
+  color: var(--color-accent-2);
 }
 
-/* 事件信号：使用标准主题色 --color-accent-0 */
 .port_event-2f67a79 {
   background: var(--color-accent-0);
-  box-shadow:
-    0 0 5px var(--color-accent-0),
-    inset 0 1px 1px var(--color-content-2);
+  box-shadow: inset 0 1px 1px var(--color-content-2);
+  color: var(--color-accent-1);
 }
 
-/* 音符信号：使用标准主题色 --color-content-2 */
 .port_note-2f67a79 {
   background: var(--color-content-2);
-  box-shadow:
-    0 0 6px var(--color-content-2),
-    inset 0 1px 1px var(--color-background-0);
+  box-shadow: inset 0 1px 1px var(--color-background-0);
+  color: var(--color-content-2);
+}
+
+/* 光晕层：几何（-2px 外扩覆盖圆点描边）与随律动变化的 `box-shadow` 都由 port.rs 的类型化
+   样式下发；几何值恒定，每次更新只改变 `box-shadow`。颜色经继承的 currentColor 取得；这里
+   只保留没有类型化 API 的 pointer-events。 */
+.port_glow-2f67a79 {
+  pointer-events: none;
 }
 
 .port_audio-2f67a79:hover,
@@ -2053,22 +2129,13 @@
   transform: scale(1.18);
 }
 
-.port_audio-2f67a79:hover {
-  box-shadow:
-    0 0 9px var(--color-accent-1),
-    0 0 0 2px var(--color-accent-0);
-}
-
-.port_control-2f67a79:hover {
-  box-shadow:
-    0 0 9px var(--color-accent-2),
-    0 0 0 2px var(--color-accent-0);
-}
-
-.port_event-2f67a79:hover {
-  box-shadow:
-    0 0 9px var(--color-accent-0),
-    0 0 0 2px var(--color-accent-0);
+/* 悬停焦点环画在光晕层上：不覆盖圆点的信号色，也不改写律动阴影。 */
+.port_audio-2f67a79:hover .port_glow-2f67a79,
+.port_control-2f67a79:hover .port_glow-2f67a79,
+.port_event-2f67a79:hover .port_glow-2f67a79,
+.port_note-2f67a79:hover .port_glow-2f67a79 {
+  outline: 2px solid var(--color-content-2);
+  outline-offset: 2px;
 }
 
 /* 端口标签：字距由 port.rs 的类型化样式下发。 */
@@ -2105,20 +2172,37 @@
 
 
 /* NodeBrowser 节点浏览器浮层
-   只保留主题变量与 css-style 无类型化 API 的属性（grid、overflow、outline）；
-   布局、尺寸与文本截断在 node_browser.rs 的 css-style 中声明。过渡需由
-   prefers-reduced-motion 统一关闭，因此留在本文件。
-   遮罩底色由 `index.css` 的 `dialog::backdrop` 统一提供。 */
+   只声明值含主题变量的属性，以及 css-style 无类型化 API 的属性（grid、list-style、overflow、
+   outline、transform）；面板位置由 Rust 侧的 `left/top` 与这里的 `translate` 共同决定，其余布局、
+   尺寸与文本截断在 node_browser.rs 的 css-style 中声明（宽高上限例外，见 `.panel`，来源按
+   magic-variable.md 注明）。过渡需由 prefers-reduced-motion 统一关闭，因此留在本文件。遮罩底色
+   由 `index.css` 的 `dialog::backdrop` 统一提供。 */
 
 .panel-acf79f2 {
   background: var(--color-background-1);
-  border: 1px solid var(--color-border);
+  border: var(--width-border) solid var(--color-border);
   border-radius: var(--radius-0);
   box-shadow: 0 14px 44px var(--color-background-0);
   color: var(--color-content-0);
 
-  /* overflow 无 css-style 类型化 API；面板圆角处需要裁掉滚动内容。 */
-  overflow: hidden;
+  /* 宽度上限 560px、高度上限 82vh 沿用原设计基线（不是主题 token，按 magic-variable.md 注明
+     来源）；面板宽度不另设断点：`<dialog>` 的包含块是视口，`100%` 即视口宽度，宽度取视口宽度减去
+     两侧 --spacing-2，视口窄于 560px 时自然收窄到该值。内容超出高度上限时由结果列表自身
+     滚动，不撑高面板。 */
+  width: calc(100% - 2 * var(--spacing-2));
+  max-width: 560px;
+  max-height: 82vh;
+
+  padding: var(--spacing-2);
+
+  /* transform 无 css-style 类型化 API；`left/top` 是打开处的指针坐标，这里把面板中心移到该
+     坐标上，因此无需测量自身尺寸。指针靠近视口边缘时面板可以部分溢出，不做测量夹取。
+
+     非 none 的 transform 会为面板建立包含块，挂在面板内的关闭按钮提示因此以面板为 fixed
+     定位基准（floating-ui 按包含块计算，见 tooltip.rs）。面板不能声明 `overflow: hidden`：
+     那会把该提示裁掉。四边有 --spacing-2 内边距，结果列表自身 `overflow-y: auto`，圆角处
+     没有需要裁切的内容。 */
+  transform: translate(-50%, -50%);
 }
 
 /* 打开态才用 flex 布局：`display` 必须随 `<dialog>` 的 open 属性切换，
@@ -2129,7 +2213,7 @@
 }
 
 .header-acf79f2 {
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--width-border) solid var(--color-border);
 }
 
 .title-acf79f2 {
@@ -2139,7 +2223,7 @@
 }
 
 .close-acf79f2 {
-  border: 1px solid var(--color-border);
+  border: var(--width-border) solid var(--color-border);
   border-radius: var(--radius-0);
   color: var(--color-content-1);
   font-size: var(--font-size-3);
@@ -2152,7 +2236,7 @@
 
 .search-acf79f2 {
   background: var(--color-background-0);
-  border: 1px solid var(--color-border);
+  border: var(--width-border) solid var(--color-border);
   border-radius: var(--radius-0);
   color: var(--color-content-2);
   font-family: var(--font);
@@ -2166,14 +2250,15 @@
   outline: none;
 }
 
-.tabs-acf79f2 {
-  border-bottom: 1px solid var(--color-border);
+/* 搜索与类别筛选构成控制区，底边线与结果区分层。 */
+.controls-acf79f2 {
+  border-bottom: var(--width-border) solid var(--color-border);
 }
 
 .tab-acf79f2,
 .tab_on-acf79f2 {
   background: var(--color-background-2);
-  border: 1px solid var(--color-border);
+  border: var(--width-border) solid var(--color-border);
   border-radius: var(--radius-0);
   color: var(--color-content-1);
   font-size: var(--font-size-4);
@@ -2193,10 +2278,14 @@
 }
 
 .results-acf79f2 {
-  /* 结果集合是 `ul`：清掉列表项目符号；各条目由 `li` 承载。 */
+  /* 结果集合是 `ul`：清掉列表项目符号；`list-style` 可继承，条目 `li` 无需重复声明。
+     `list-style` 无 css-style 类型化 API，按 style.md 的例外留在本文件；`ul` 的 `margin/padding`
+     由 index.css 的全局 reset 清零。 */
   list-style: none;
 
-  /* grid-template-columns、grid-auto-rows 与 overflow-y 无 css-style 类型化 API。 */
+  /* grid-template-columns、grid-auto-rows 与 overflow-y 无 css-style 类型化 API。
+     等宽依赖两个不变量：轨道最小取 0 才不会让 nowrap 标题撑宽轨道，卡片显式 `width: 100%`
+     （见 card.rs）才铺满列宽；缺任一个，卡片宽度都会随标题内容变化。 */
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
   /* 高度受限时 auto 行会按卡片的最小内容高度（仅 padding 与边框）收缩，文字被裁掉；
@@ -2205,16 +2294,9 @@
   overflow-y: auto;
 }
 
-/* 列表条目只提供语义，不引入项目符号或额外盒尺寸；卡片自身的间距保持不变。 */
-.results-acf79f2 li {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
 .card-acf79f2 {
   background: var(--color-background-2);
-  border: 1px solid var(--color-border);
+  border: var(--width-border) solid var(--color-border);
   border-radius: var(--radius-0);
   color: var(--color-content-1);
 
@@ -2284,15 +2366,17 @@
 }
 
 .hint-acf79f2 {
-  border-top: 1px solid var(--color-border);
+  border-top: var(--width-border) solid var(--color-border);
   color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
 
+/* 断点与 `ui.rs` 的 `NARROW_VIEWPORT_WIDTH` 同值；CSS 无法引用 Rust 常量，只能手工同步
+   （同 `help.module.css` 先例）。窄屏改单列：轨道最小同样取 0，超长且不可折行的标题才不会
+   撑宽轨道；grid-template-columns 无 css-style 类型化 API。 */
 @media (max-width: 760px) {
-  /* 窄屏单列：grid-template-columns 无 css-style 类型化 API。 */
   .results-acf79f2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2731,6 +2815,70 @@
 /* 标签与空态字距由 sampler.rs 的 css-style 下发；这里只留主题色与字号。 */
 .empty-9eb2e1b {
   color: var(--color-content-1);
+  font-size: var(--font-size-4);
+}
+
+
+/* Scope 检查器编辑器：放大波形与越界提示；根壳与标题样式由 shell.module.css 统一提供。
+   布局与图幅尺寸由 scope.rs 的 css-style 下发。 */
+
+/* 越界标记：危险色描边与文字，压在波形右上角。 */
+.alert-2b64c51 {
+  background: var(--color-background-0);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-0);
+  color: var(--color-danger);
+  font-size: var(--font-size-4);
+}
+
+
+/* Scope 波形视图：主题变量与 SVG 呈现属性。几何与布局由 scope.rs 的 css-style 下发。 */
+
+.scope_chart-7173acc {
+  background: var(--color-background-0);
+  border-radius: var(--radius-0);
+  overflow: visible;
+}
+
+.scope_center-7173acc {
+  stroke: var(--color-border);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.scope_audio-7173acc {
+  fill: none;
+  filter: drop-shadow(0 0 3px var(--color-accent-0));
+  stroke: var(--color-accent-1);
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.scope_control-7173acc {
+  fill: none;
+  stroke: var(--color-accent-2);
+  stroke-dasharray: 2 3;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+
+/* Scope 节点迷你面板：波形与越界提示。布局与图幅尺寸由 scope.rs 的 css-style 下发。 */
+
+.scope-929807d {
+  border-top: var(--width-border) solid var(--color-border);
+  color: var(--color-content-0);
+}
+
+/* 越界标记：危险色描边与文字，压在波形右上角。 */
+.alert-929807d {
+  background: var(--color-background-0);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-0);
+  color: var(--color-danger);
   font-size: var(--font-size-4);
 }
 
@@ -3276,11 +3424,16 @@
 }
 
 /* SVG 连线：fill/stroke 为 SVG 渲染属性，css-style 无法表达。
-   音频、控制、事件、音符各有一个完备类，元素只挂其中一个。 */
+   音频、控制、事件、音符各有一个完备类，元素只挂其中一个。
+   连线辉光（两层 drop-shadow）由 edge.rs 按律动强度写入 `filter`，峰值半径由类型化构造
+   保证四类连线完全一致；这里只声明线色、形状与过渡。
+   光晕色取 currentColor，与线色分开声明：事件线的本体保留低亮度的 --color-accent-0 作为
+   信号身份，光晕改用高对比的 --color-accent-1。 */
 .edge_path-fb9a18b,
 .edge_control-fb9a18b,
 .edge_event-fb9a18b,
 .edge_note-fb9a18b {
+  color: var(--color-accent-1);
   fill: none;
   stroke: var(--color-accent-1);
   stroke-linecap: round;
@@ -3289,21 +3442,26 @@
   transition: stroke 180ms ease, stroke-width 180ms ease;
 }
 
-/* 控制信号：标准主题色 --color-accent-2 实线，比音频细一档；0.88 的淡出由
-   `edge.rs` 的类型化 `opacity` 下发。 */
+/* 控制信号：标准主题色 --color-accent-2 实线，比音频细一档；与音频线的层级由专有色和
+   1.2px 细线承担。控制线不叠加整体 opacity：那会连 drop-shadow 光晕一起按 alpha 压暗，
+   破坏四类连线的峰值亮度一致。 */
 .edge_control-fb9a18b {
+  color: var(--color-accent-2);
   stroke: var(--color-accent-2);
   stroke-width: 1.2;
 }
 
-/* 事件信号：使用标准主题色 --color-accent-0，保留 1 4 点线；线宽沿用音频基值 */
+/* 事件信号：本体使用标准主题色 --color-accent-0，保留 `stroke-dasharray: 1 4` 的点线
+   （5px 周期）；光晕色仍取高对比的 --color-accent-1，与本体解耦。 */
 .edge_event-fb9a18b {
+  color: var(--color-accent-1);
   stroke: var(--color-accent-0);
   stroke-dasharray: 1 4;
 }
 
-/* 音符信号：使用标准主题色 --color-content-2 */
+/* 音符信号：使用标准主题色 --color-content-2；点线占空比比事件高。 */
 .edge_note-fb9a18b {
+  color: var(--color-content-2);
   stroke: var(--color-content-2);
   stroke-dasharray: 2 3;
 }
