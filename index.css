@@ -81,6 +81,58 @@
   --width-border: 0.0625rem;
 }
 
+/* 画布逐帧量：只被写入元素自身消费（`.inner` 的 transform、`.grid` 的点阵、`.node_block` 的位移），
+   没有后代通过继承读取。注册为不继承后，逐帧写入只让写入元素自身的样式失效，不会让整棵内容层
+   子树失效重算。初值取未写入时的中性状态；点阵周期与 `content::grid_style` 的 GRID_PERIOD
+   在 100% 缩放下一致。 */
+@property --canvas-pan-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --canvas-pan-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --canvas-zoom {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --canvas-grid-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --canvas-grid-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --canvas-grid-period {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 32px;
+}
+
+@property --canvas-node-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --canvas-node-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 *,
 *::after,
 *::before {
