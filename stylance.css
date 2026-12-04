@@ -1366,38 +1366,6 @@
   flex-wrap: wrap;
 }
 
-/* 操作按钮：普通与危险各是一个完备类，元素只挂其中一个。 */
-.action-53a6f33,
-.action_danger-53a6f33 {
-  background: var(--color-background-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.action-53a6f33:hover,
-.action_danger-53a6f33:hover {
-  border-color: var(--color-content-1);
-  color: var(--color-content-2);
-}
-
-.action-53a6f33:focus-visible,
-.action_danger-53a6f33:focus-visible {
-  /* 伪类内声明且无 css-style 类型化 API，内联样式无法表达 `:focus-visible` */
-  outline: 1px solid var(--color-accent-1);
-  outline-offset: 1px;
-}
-
-.action_danger-53a6f33 {
-  color: var(--color-danger);
-}
-
-.action_danger-53a6f33:hover {
-  border-color: var(--color-danger);
-  color: var(--color-danger);
-}
-
 /* ---------- 移动端抽屉 ---------- */
 .scrim-53a6f33,
 .scrim_open-53a6f33 {
@@ -1693,8 +1661,9 @@
   color: var(--color-accent-1);
 }
 
-/* 宽屏音名提高一档；媒体查询没有 css-style 类型化 API，该覆盖写在 scoped CSS。 */
-@media (min-width: 760px) {
+/* 宽屏音名提高一档；断点方向与 `ui::is_narrow` 一致（不宽于 760px 属窄屏，本查询取严格补集）。
+   媒体查询没有 css-style 类型化 API，该覆盖写在 scoped CSS。 */
+@media not all and (max-width: 760px) {
   .note-4e82341,
   .note_tonic-4e82341 {
     font-size: var(--font-size-2);
@@ -1741,7 +1710,7 @@
 }
 
 
-/* Keyboard 节点迷你面板：音阶摘要与打开入口 */
+/* Keyboard 节点迷你面板：音阶摘要与打开按钮 */
 
 .keyboard-392da31 {
   border-top: var(--width-border) solid var(--color-border);
@@ -1802,10 +1771,10 @@
 }
 
 
-/* Lissajous 李萨如图视图：主题变量与 SVG 呈现属性。几何与布局由 lissajous.rs 的 css-style
+/* Lissajous 李萨如图视图：主题变量与 SVG 呈现属性。几何与布局由 chart/viewport.rs 的 css-style
    下发。根 `<svg>` 自身承担边框与裁切：越界点画到视口外由 `overflow: hidden` 截断。 */
 
-.lissajous_chart-7661b97 {
+.lissajous_chart-cfe40dc {
   background: var(--color-background-0);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-0);
@@ -1813,14 +1782,14 @@
   overflow: hidden;
 }
 
-.lissajous_center-7661b97 {
+.lissajous_center-cfe40dc {
   stroke: var(--color-border);
   stroke-dasharray: 3 3;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
-.lissajous_audio-7661b97 {
+.lissajous_audio-cfe40dc {
   fill: none;
   filter: drop-shadow(0 0 3px var(--color-accent-0));
   stroke: var(--color-accent-1);
@@ -1829,7 +1798,7 @@
   vector-effect: non-scaling-stroke;
 }
 
-.lissajous_control-7661b97 {
+.lissajous_control-cfe40dc {
   fill: none;
   stroke: var(--color-accent-2);
   stroke-dasharray: 2 3;
@@ -2227,7 +2196,7 @@
 }
 
 /* 类别细条：低频噪声的色相提示，不做整条标题染色。
-   每个类别一个完备类；圆角与 currentColor 光晕由 header.rs 的类型化样式下发。 */
+   每个类别一个完备类；圆角与 currentColor 光晕由 header/category.rs 的类型化样式下发。 */
 .category_source-2f67a79 {
   background: var(--color-accent-1);
   color: var(--color-accent-1);
@@ -2271,7 +2240,7 @@
 }
 
 /* 操作按钮：普通与危险色调各是一个完备类。
-   光标、最小宽度、零内边距与行高由 header.rs 的类型化样式下发；
+   光标、最小宽度、零内边距与行高由 header/action.rs 的类型化样式下发；
    `border` 留在样式表，因为 `:hover` 要覆盖它的颜色。 */
 .action-2f67a79,
 .action_danger-2f67a79 {
@@ -2296,7 +2265,7 @@
 
 /* ---------- 端口 ---------- */
 /* 端口行：四种信号各是一个完备类，元素只挂其中一个。行只承接信号取色（光晕层继承的
-   currentColor），定位、尺寸与三段排列由 port.rs 的类型化样式下发，行本身不绘制。 */
+   currentColor），定位、尺寸与三段排列由 port/layout.rs 的类型化样式下发，行本身不绘制。 */
 .port_audio-2f67a79 {
   color: var(--color-accent-1);
 }
@@ -2313,7 +2282,7 @@
   color: var(--color-content-2);
 }
 
-/* 圆点：绝对定位在节点侧边上的固定尺寸盒，定位与尺寸由 port.rs 下发，作为光晕层的包含块。
+/* 圆点：绝对定位在节点侧边上的固定尺寸盒，定位与尺寸由 port/layout.rs 下发，作为光晕层的包含块。
    描边、内阴影、拖拽手势限制与缩放过渡在这里，本体取色按所属端口行分别声明。 */
 .port_dot-2f67a79 {
   border: 2px solid var(--color-background-0);
@@ -2339,8 +2308,8 @@
   box-shadow: inset 0 1px 1px var(--color-background-0);
 }
 
-/* 光晕层：以圆点为包含块的绝对定位层，几何与随律动变化的 `box-shadow` 都由 port.rs 的
-   类型化样式下发；几何值恒定，每次更新只改变 `box-shadow`。颜色经继承的 currentColor
+/* 光晕层：以圆点为包含块的绝对定位层，几何由 port/layout.rs、随律动变化的 `box-shadow`
+   由 port/glow.rs 的类型化样式下发；几何值恒定，每次更新只改变 `box-shadow`。颜色经继承的 currentColor
    取得；这里只保留没有类型化 API 的 pointer-events。 */
 .port_glow-2f67a79 {
   pointer-events: none;
@@ -2624,7 +2593,7 @@
 }
 
 
-/* 音符域·输入节点迷你面板：声部上限与静音复用说明 */
+/* 音符域·输入节点迷你面板：复音实例上限与静音复用说明 */
 
 .note_domain_in-ce768d1 {
   border-top: var(--width-border) solid var(--color-border);
@@ -3009,22 +2978,22 @@
 }
 
 
-/* Scope 波形视图：主题变量与 SVG 呈现属性。几何与布局由 scope.rs 的 css-style 下发。 */
+/* Scope 波形视图：主题变量与 SVG 呈现属性。几何与布局由 chart/viewport.rs 的 css-style 下发。 */
 
-.scope_chart-7173acc {
+.scope_chart-333a9bc {
   background: var(--color-background-0);
   border-radius: var(--radius-0);
   overflow: visible;
 }
 
-.scope_center-7173acc {
+.scope_center-333a9bc {
   stroke: var(--color-border);
   stroke-dasharray: 3 3;
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
-.scope_audio-7173acc {
+.scope_audio-333a9bc {
   fill: none;
   filter: drop-shadow(0 0 3px var(--color-accent-0));
   stroke: var(--color-accent-1);
@@ -3033,7 +3002,7 @@
   vector-effect: non-scaling-stroke;
 }
 
-.scope_control-7173acc {
+.scope_control-333a9bc {
   fill: none;
   stroke: var(--color-accent-2);
   stroke-dasharray: 2 3;
@@ -3358,7 +3327,7 @@
 /* Toolbar 顶部工具栏：只保留主题色、站点字号变量，以及 css-style 无法表达或必须留在
    样式表里的伪元素、字体变体与过渡。布局、尺寸与断点见 toolbar.rs 与 toolbar/。
 
-   按钮、返回入口与 BPM 输入的字号统一取 var(--font-size-3)（1rem），与站点按钮
+   按钮、返回链接与 BPM 输入的字号统一取 var(--font-size-3)（1rem），与站点按钮
    `font-size: inherit` 的实际值一致；内边距、最小宽度与高度由 toolbar/ 的内联样式按 rem
    给出。BPM 标签是说明文字而非控件，沿用更小的 --font-size-4。 */
 
@@ -3454,7 +3423,7 @@
   box-shadow: inset 0 0 8px var(--color-accent-0);
 }
 
-/* 模块浏览器入口：accent 描边，与其余工具按钮区分。 */
+/* 模块浏览器按钮：accent 描边，与其余工具按钮区分。 */
 .browser-8ae2964 {
   border-color: var(--color-accent-0);
 }
@@ -3561,6 +3530,39 @@
 /* 画布与检查器并排；min-height/min-width 由 Rust 负责 */
 .middle-f717b43 {
   overflow: hidden;
+}
+
+/* 操作按钮：普通与危险各是一个完备类，元素只挂其中一个。
+   检查器与节点面板的共用操作按钮使用这两个类，见 `ui::action_button`。 */
+.action-f717b43,
+.action_danger-f717b43 {
+  background: var(--color-background-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  color: var(--color-content-1);
+  font-size: var(--font-size-4);
+}
+
+.action-f717b43:hover,
+.action_danger-f717b43:hover {
+  border-color: var(--color-content-1);
+  color: var(--color-content-2);
+}
+
+.action-f717b43:focus-visible,
+.action_danger-f717b43:focus-visible {
+  /* 伪类内声明且无 css-style 类型化 API，内联样式无法表达 `:focus-visible` */
+  outline: 1px solid var(--color-accent-1);
+  outline-offset: 1px;
+}
+
+.action_danger-f717b43 {
+  color: var(--color-danger);
+}
+
+.action_danger-f717b43:hover {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
 }
 
 
@@ -3671,7 +3673,7 @@
 
 /* SVG 连线：fill/stroke 为 SVG 渲染属性，css-style 无法表达。
    音频、控制、事件、音符各有一个完备类，元素只挂其中一个。
-   连线辉光（两层 drop-shadow）由 edge.rs 按律动强度写入 `filter`，峰值半径由类型化构造
+   连线辉光（两层 drop-shadow）由 edge/signal.rs 按律动强度写入 `filter`，峰值半径由类型化构造
    保证四类连线完全一致；这里只声明线色、形状与过渡。
    光晕色取 currentColor，与线色分开声明：事件线的本体保留低亮度的 --color-accent-0 作为
    信号身份，光晕改用高对比的 --color-accent-1。

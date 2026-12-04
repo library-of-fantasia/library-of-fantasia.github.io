@@ -173,13 +173,13 @@ export interface InitOutput {
     readonly intounderlyingsource_pull: (a: number, b: number) => number;
     readonly __indirect_function_table: WebAssembly.Table;
     readonly memory: WebAssembly.Memory;
-    readonly __wasm_bindgen_func_elem_7530: (a: number, b: number, c: number) => void;
-    readonly __wasm_bindgen_func_elem_2274: (a: number, b: number, c: number, d: number) => void;
-    readonly __wasm_bindgen_func_elem_2274_21: (a: number, b: number, c: number, d: number) => void;
-    readonly __wasm_bindgen_func_elem_2274_22: (a: number, b: number, c: number, d: number) => void;
+    readonly __wasm_bindgen_func_elem_7535: (a: number, b: number, c: number) => void;
+    readonly __wasm_bindgen_func_elem_2275: (a: number, b: number, c: number, d: number) => void;
+    readonly __wasm_bindgen_func_elem_2275_21: (a: number, b: number, c: number, d: number) => void;
+    readonly __wasm_bindgen_func_elem_2275_22: (a: number, b: number, c: number, d: number) => void;
     readonly __wasm_bindgen_func_elem_5551: (a: number, b: number, c: number, d: number) => void;
     readonly __wasm_bindgen_func_elem_5551_32: (a: number, b: number, c: number, d: number) => void;
-    readonly __wasm_bindgen_func_elem_5724: (a: number, b: number, c: number, d: number) => void;
+    readonly __wasm_bindgen_func_elem_5723: (a: number, b: number, c: number, d: number) => void;
     readonly __wasm_bindgen_func_elem_5593: (a: number, b: number, c: number) => void;
     readonly __wasm_bindgen_func_elem_5593_23: (a: number, b: number, c: number) => void;
     readonly __wasm_bindgen_func_elem_5593_24: (a: number, b: number, c: number) => void;
