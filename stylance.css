@@ -8,6 +8,7 @@
   background: var(--color-background-2);
   border: var(--width-border) solid var(--color-border);
   border-radius: var(--radius-1);
+  color: var(--color-content-1);
   padding: var(--spacing-0) var(--spacing-0);
 }
 
@@ -17,9 +18,26 @@
 }
 
 
-.descriptor-308f565 {
-  color: var(--color-content-1);
+.postcoordination-308f565 {
   gap: var(--spacing-0);
+}
+
+/* 后组式里再嵌套后组式时，内外两层同为横向流且间距相同，不缩进就分不出层级。 */
+.postcoordination-308f565 .postcoordination-308f565 {
+  margin-left: var(--spacing-1);
+}
+
+/* 先组式组配：一圈细边框把这一整段括起来。
+   编号由 `ol` 自动生成，为它让位的左内边距写在 `descriptor.rs`，它随字号缩放而非跟随主题间距。 */
+.precoordination-308f565 {
+  border: var(--width-border) solid var(--color-border);
+  border-radius: var(--radius-0);
+  padding: var(--spacing-0);
+}
+
+/* ol 不是 flex/grid 容器，gap 不生效，条目间距只能用相邻兄弟的 margin。 */
+.precoordination-308f565 > li + li {
+  margin-top: var(--spacing-0);
 }
 
 
@@ -148,6 +166,17 @@
 }
 
 
+.label-73cd08d {
+  color: var(--color-content-0);
+  font-size: var(--font-size-3);
+}
+
+.value-73cd08d {
+  color: var(--color-content-1);
+  gap: var(--spacing-0);
+}
+
+
 .fullscreen-de8243e {
   background: var(--color-background-1);
 }
@@ -205,22 +234,11 @@
   font-size: var(--font-size-2);
 }
 
-.details-7f6925b {
+.fields-7f6925b {
   column-gap: var(--spacing-0);
   grid-template-columns: max-content minmax(0, 1fr);
   row-gap: var(--spacing-0);
 }
-
-.label-7f6925b {
-  color: var(--color-content-0);
-  font-size: var(--font-size-3);
-}
-
-.value-7f6925b {
-  color: var(--color-content-1);
-  gap: var(--spacing-0);
-}
-
 
 .image-16a3932 {
   object-fit: contain;
@@ -498,56 +516,6 @@
 }
 
 
-/* AudioInput 检查器编辑器：输入状态与输入不可用提示。
-   根壳与标题样式由 shell.module.css 统一提供。
-   只声明主题变量；字距与行距属于视觉基线，写在 audio_input.rs 的内联 `css-style` 里。
-   `.lamp` 的过渡留在样式表：`prefers-reduced-motion` 的覆盖需要媒体查询，
-   写成行内样式会压过该覆盖。 */
-
-/* 可用时提高文字亮度；不可用时保持辅助色。
-   三种状态各是一个完备类：元素只挂一个，基类声明由选择器列表共享。 */
-.status-b4262ba,
-.status_on-b4262ba,
-.status_off-b4262ba {
-  font-size: var(--font-size-4);
-}
-
-.status_on-b4262ba {
-  color: var(--color-accent-1);
-}
-
-.status_off-b4262ba {
-  color: var(--color-content-1);
-}
-
-/* 过渡与 reduced-motion 覆盖依赖媒体查询，无法写进行内样式。 */
-.lamp-b4262ba,
-.lamp_on-b4262ba {
-  background: var(--color-background-0);
-  border-color: var(--color-border);
-  box-shadow: inset 0 1px 2px var(--color-background-0);
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.lamp_on-b4262ba {
-  background: var(--color-accent-1);
-  border-color: var(--color-accent-1);
-  box-shadow: 0 0 6px var(--color-accent-1);
-}
-
-.hint-b4262ba {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lamp-b4262ba,
-  .lamp_on-b4262ba {
-    transition: none;
-  }
-}
-
-
 /* AudioInput 节点迷你面板：输入状态与信号灯 */
 
 .audio_input-d05765e {
@@ -599,23 +567,70 @@
 }
 
 
-/* Clock 检查器编辑器：速度、走带状态与分频/门限摘要；
-   根壳与标题样式由 shell.module.css 统一提供。 */
+/* 节点设置窗口的边界内容：组定义管理与端口编辑。
+   这里只保留本窗口特有的主题外观；分节标题与输入框外观取 section.module.css，纵向排布、
+   行内排布与间距由 boundary.rs 的 css-style 下发。 */
 
-/* 状态值：播放与空闲各是一个完备类，基类声明由选择器列表共享。 */
-.value_playing-ba27404,
-.value_idle-ba27404 {
-  color: var(--color-accent-1);
+.boundary-aa18730 {
+  color: var(--color-content-0);
+}
+
+/* 统计信息：成员数、实例数与端口数。 */
+.info-aa18730 {
+  background: var(--color-background-0);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+}
+
+.info_label-aa18730 {
+  color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
 
-/* 播放中提高状态文字亮度；停止/暂停保持安静的辅助色 */
-.value_playing-ba27404 {
-  color: var(--color-content-2);
+.info_value-aa18730 {
+  color: var(--color-accent-1);
+  font-size: var(--font-size-4);
+
+  /* `font-variant-numeric` 无 css-style 类型化 API */
+  font-variant-numeric: tabular-nums;
 }
 
-.value_idle-ba27404 {
+/* 定义仍有实例引用时的删除提示。 */
+.hint-aa18730 {
+  color: var(--color-content-1);
+  font-size: var(--font-size-4);
+}
+
+/* 端口行与端口名的文字尺寸、取色；行内排布由 Rust 下发。 */
+.port_row-aa18730 {
+  font-size: var(--font-size-4);
+}
+
+.port_name-aa18730 {
   color: var(--color-content-0);
+}
+
+/* 信号色点：四种信号各是一个完备类，几何由 boundary.rs 的类型化样式下发，这里只留取色。 */
+.signal_audio-aa18730 {
+  background: var(--color-accent-1);
+  box-shadow: 0 0 5px var(--color-accent-1);
+}
+
+.signal_control-aa18730 {
+  background: var(--color-accent-2);
+  box-shadow: 0 0 5px var(--color-accent-2);
+}
+
+/* 事件信号图例：使用标准主题色 --color-accent-0，与画布端口同色 */
+.signal_event-aa18730 {
+  background: var(--color-accent-0);
+  box-shadow: 0 0 5px var(--color-accent-0);
+}
+
+/* 音符信号图例：使用标准主题色 --color-content-2，与画布端口同色 */
+.signal_note-aa18730 {
+  background: var(--color-content-2);
+  box-shadow: 0 0 5px var(--color-content-2);
 }
 
 
@@ -687,13 +702,26 @@
 }
 
 
+/* 节点设置窗口的计算内容：变量表与表达式。
+   这里只保留主题外观；纵向排布、行内排布与间距由 compute.rs 的 css-style 下发，输入框外观由
+   section 模块统一提供。 */
+
+.compute-aca54a0 {
+  color: var(--color-content-0);
+}
+
+/* 表达式编译失败的内联提示：危险色。 */
+.error-aca54a0 {
+  color: var(--color-danger);
+  font-size: var(--font-size-4);
+}
+
+
 /* Control 参数控件：主题变量着色、状态伪类与媒体查询，以及 css-style 无法表达的渲染特性（渐变、阴影、transition、touch-action、pointer-events、outline） */
 
 /* 控件根容器共用的文字色；布局与 css-style 可表达的属性写在 Rust 中。 */
 .slider-1a46747,
-.knob-1a46747,
-.choice_inline-1a46747,
-.choice_segmented-1a46747 {
+.choice_inline-1a46747 {
   color: var(--color-content-0);
 }
 
@@ -769,62 +797,6 @@
   transform: scale(1.08);
 }
 
-/* ---------- 检查器旋钮 ---------- */
-.knob_label-1a46747 {
-  color: var(--color-content-0);
-  font-size: var(--font-size-4);
-
-  /* css-style 无 overflow 的类型化 API；截断所需的 text-overflow 在 Rust 中声明 */
-  overflow: hidden;
-}
-
-.knob_value-1a46747 {
-  color: var(--color-accent-1);
-  font-size: var(--font-size-4);
-  font-variant-numeric: tabular-nums;
-}
-
-.knob_face-1a46747 {
-  outline: none;
-  touch-action: none;
-}
-
-.knob_face-1a46747:focus-visible {
-  outline: 1px solid var(--color-accent-1);
-  outline-offset: 2px;
-  border-radius: 50%;
-}
-
-.knob_dial-1a46747 {
-  overflow: visible;
-}
-
-.knob_arc-1a46747 {
-  fill: none;
-  stroke: var(--color-border);
-  stroke-linecap: round;
-  stroke-width: 3;
-}
-
-.knob_value_arc-1a46747 {
-  fill: none;
-  stroke: var(--color-accent-1);
-  stroke-linecap: round;
-  stroke-width: 3;
-  filter: drop-shadow(0 0 3px var(--color-accent-0));
-}
-
-.knob_indicator-1a46747 {
-  stroke: var(--color-content-2);
-  stroke-linecap: round;
-  stroke-width: 2;
-}
-
-.knob_center_tick-1a46747 {
-  stroke: var(--color-content-1);
-  stroke-width: 1;
-}
-
 /* ---------- 选项 ---------- */
 .choice_step-1a46747 {
   background: transparent;
@@ -852,30 +824,6 @@
   overflow: hidden;
 }
 
-/* 选项：未选中与选中各是一个完备类，基类声明由选择器列表共享。 */
-.choice_option-1a46747,
-.choice_option_on-1a46747 {
-  background: var(--color-background-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
-}
-
-.choice_option-1a46747:hover,
-.choice_option_on-1a46747:hover {
-  border-color: var(--color-content-1);
-  color: var(--color-content-2);
-}
-
-.choice_option_on-1a46747 {
-  background: var(--color-accent-0);
-  border-color: var(--color-accent-1);
-  box-shadow: inset 0 0 8px var(--color-accent-0);
-  color: var(--color-content-2);
-}
-
 /* ---------- 开关 ---------- */
 /* 开关：关与开各是一个完备类，元素只挂其中一个。 */
 .toggle-1a46747,
@@ -895,8 +843,9 @@
   transition: background 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
-.toggle_label-1a46747 {
-  overflow: hidden;
+/* 大号开关的示值文字：开关节点块的大号开关用，比按钮基类大一档，与按钮点击热区匹配。 */
+.toggle_value-1a46747 {
+  font-size: var(--font-size-3);
 }
 
 .toggle_on-1a46747 {
@@ -913,8 +862,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .slider_thumb-1a46747,
-  .choice_option-1a46747,
-  .choice_option_on-1a46747,
   .toggle-1a46747,
   .toggle_on-1a46747,
   .toggle_lamp-1a46747 {
@@ -924,64 +871,6 @@
   .slider_track-1a46747:active .slider_thumb-1a46747 {
     transform: none;
   }
-}
-
-
-/* Envelope 检查器编辑器：放大 ADSR 曲线与参数图例；
-   根壳与标题样式由 shell.module.css 统一提供。 */
-
-/* SVG 的 overflow 与渲染属性没有 css-style 类型化 API */
-.chart-900f680 {
-  overflow: visible;
-}
-
-.baseline-900f680 {
-  stroke: var(--color-border);
-  stroke-dasharray: 2 3;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.guide-900f680 {
-  stroke: var(--color-border);
-  stroke-dasharray: 2 4;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.sustain-900f680 {
-  stroke: var(--color-content-1);
-  stroke-dasharray: 4 3;
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.curve_area-900f680 {
-  fill: var(--color-accent-2);
-  fill-opacity: 0.14;
-  stroke: none;
-}
-
-.curve_line-900f680 {
-  fill: none;
-  filter: drop-shadow(0 0 3px var(--color-accent-0));
-  stroke: var(--color-accent-2);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-
-.legend_label-900f680 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-/* 数字等宽对齐没有 css-style 类型化 API */
-.legend_value-900f680 {
-  color: var(--color-accent-1);
-  font-size: var(--font-size-4);
-  font-variant-numeric: tabular-nums;
 }
 
 
@@ -1155,363 +1044,21 @@
 }
 
 
-/* Inspector 检查器：桌面常驻右栏，移动端右侧抽屉。
-   本文件保留主题变量、伪类/伪元素与媒体查询，以及 `css-style` 无类型化 API 的
-   `overflow`、`grid-template-columns`、`grid-column`、`font-variant-numeric`、`outline`/`outline-offset`。
-   `width` 与 `display` 因与窄屏媒体查询成对覆盖，同样留在样式表；
-   本次收敛的高度链（`.inspector`/`.panel`/`.body` 的高度、flex 尺寸与内边距）见 `inspector.rs`。
-   其余选择器（如 `.header`、`.close` 的内边距）本轮未收敛，其布局声明仍留在样式表。 */
+/* 节点面板的共享信息行：标签与取值的主题色与字号。
+   行布局、字距、换行与省略号由 info_row.rs 的 css-style 下发；`font-variant-numeric`
+   与 `overflow` 没有 css-style 类型化 API，保留在此处。 */
 
-/* 根元素类名与模块同名；抽屉面板另名 `.panel`，抽屉开合各有一个完备类。 */
-.inspector-53a6f33 {
-  /* 窄屏媒体查询成对改为 display: contents，故 display 留在样式表，不得内联 */
-  display: flex;
-}
-
-.panel-53a6f33,
-.panel_open-53a6f33 {
-  background: var(--color-background-1);
-  border-left: 1px solid var(--color-border);
-  color: var(--color-content-0);
-
-  /* `overflow` 无 css-style 类型化 API；检查器只有 `.body` 一个滚动层，此处只做裁剪 */
-  overflow: hidden;
-
-  /* 与窄屏 `width: min(300px, 88vw)` 成对覆盖，故 `width` 留在样式表 */
-  width: 300px;
-}
-
-.header-53a6f33 {
-  background: var(--color-background-2);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.title-53a6f33 {
-  color: var(--color-content-2);
-  font-family: var(--font);
-  font-size: var(--font-size-4);
-}
-
-/* 关闭按钮：内边距、最小宽度、行高、光标与透明底由 inspector.rs 的 css-style 下发；
-   这里只留主题外观与伪类。 */
-.close-53a6f33 {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-3);
-}
-
-.close-53a6f33:hover {
-  border-color: var(--color-content-1);
-  color: var(--color-content-2);
-}
-
-.body-53a6f33 {
-  /* 检查器唯一滚动层；`overflow` 无 css-style 类型化 API，故留在样式表 */
-  overflow-y: auto;
-}
-
-.section_title-53a6f33 {
-  border-bottom: 1px solid var(--color-border);
-  color: var(--color-content-1);
-  font-family: var(--font);
-  font-size: var(--font-size-4);
-}
-
-.hint-53a6f33,
-.description-53a6f33 {
-  color: var(--color-content-0);
-  font-size: var(--font-size-4);
-}
-
-.hint-53a6f33 {
-  color: var(--color-content-1);
-}
-
-.empty_hint-53a6f33 {
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-0);
+.label-f851c5f {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
 
-/* ---------- 概览 ---------- */
-.overview-53a6f33,
-.single-53a6f33,
-.multi-53a6f33,
-.info_row-53a6f33,
-.param_cell-53a6f33,
-.param_cell_wide-53a6f33 {
-  color: var(--color-content-0);
-}
-
-.info_list-53a6f33 {
-  background: var(--color-background-0);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-}
-
-.info_label-53a6f33 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.info_value-53a6f33 {
+.value-f851c5f {
   color: var(--color-accent-1);
   font-size: var(--font-size-4);
-
-  /* `font-variant-numeric` 无 css-style 类型化 API */
   font-variant-numeric: tabular-nums;
-}
-
-.shortcut-53a6f33 {
-  color: var(--color-content-0);
-  font-size: var(--font-size-4);
-}
-
-.key-53a6f33 {
-  background: var(--color-background-0);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-2);
-  font-family: var(--font);
-  font-size: var(--font-size-4);
-}
-
-/* ---------- 单节点 ---------- */
-/* 横向排布与基线对齐由 inspector/single.rs 的 css-style 下发；这里只留主题间距变量。 */
-.node_head-53a6f33 {
-  gap: var(--spacing-1);
-}
-
-.node_title-53a6f33 {
-  color: var(--color-content-2);
-  font-size: var(--font-size-3);
-}
-
-.node_category-53a6f33 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-/* 定义名输入：主题外观；内边距与弹性尺寸由 inspector/definition.rs 的类型化样式下发。 */
-.definition_name-53a6f33 {
-  background: var(--color-background-0);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-2);
-  font-family: var(--font);
-  font-size: var(--font-size-4);
-}
-
-.definition_name-53a6f33:focus {
-  border-color: var(--color-accent-1);
-
-  /* outline 无 css-style 类型化 API；聚焦高亮由边框承担。 */
-  outline: none;
-}
-
-.count-53a6f33 {
-  color: var(--color-accent-1);
-  font-size: var(--font-size-4);
-}
-
-.params-53a6f33 {
-  /* grid-template-columns 无 css-style 类型化 API */
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-}
-
-.param_cell_wide-53a6f33 {
-  /* `grid-column` 无 css-style 类型化 API */
-  grid-column: 1 / -1;
-}
-
-.ports-53a6f33 {
-  border-left: 1px solid var(--color-border);
-}
-
-.port_row-53a6f33 {
-  font-size: var(--font-size-4);
-}
-
-/* 信号色点：四种信号各是一个完备类；几何由 port_row.rs 的类型化样式下发，
-   这里只留取色。 */
-.signal_audio-53a6f33 {
-  background: var(--color-accent-1);
-  box-shadow: 0 0 5px var(--color-accent-1);
-}
-
-.signal_control-53a6f33 {
-  background: var(--color-accent-2);
-  box-shadow: 0 0 5px var(--color-accent-2);
-}
-
-/* 事件信号图例：使用标准主题色 --color-accent-0，与画布端口同色 */
-.signal_event-53a6f33 {
-  background: var(--color-accent-0);
-  box-shadow: 0 0 5px var(--color-accent-0);
-}
-
-/* 音符信号图例：使用标准主题色 --color-content-2，与画布端口同色 */
-.signal_note-53a6f33 {
-  background: var(--color-content-2);
-  box-shadow: 0 0 5px var(--color-content-2);
-}
-
-.port_name-53a6f33 {
-  color: var(--color-content-0);
-}
-
-.actions-53a6f33 {
-  flex-wrap: wrap;
-}
-
-/* ---------- 移动端抽屉 ---------- */
-.scrim-53a6f33,
-.scrim_open-53a6f33 {
-  /* 与窄屏媒体查询内 `.scrim_open` 的 `display: block` 成对，内联会压过媒体查询 */
-  display: none;
-}
-
-@media (max-width: 760px) {
-  .inspector-53a6f33 {
-    display: contents;
-  }
-
-  /* 窄屏层序由 DOM 顺序表达：抽屉根在 workspace 之后，scrim 又位于抽屉面板之前，
-     因此遮罩盖住画布、抽屉盖住遮罩；不声明层级数字。 */
-  .panel-53a6f33,
-  .panel_open-53a6f33 {
-    bottom: 0;
-    box-shadow: -12px 0 32px var(--color-background-0);
-    position: fixed;
-    right: 0;
-    top: 0;
-    transform: translateX(102%);
-    transition: transform 260ms ease, visibility 0s linear 260ms;
-    visibility: hidden;
-    width: min(300px, 88vw);
-  }
-
-  .panel_open-53a6f33 {
-    transform: translateX(0);
-    transition: transform 260ms ease;
-    visibility: visible;
-  }
-
-  .scrim_open-53a6f33 {
-    background: var(--color-background-0);
-    display: block;
-    inset: 0;
-    opacity: var(--opacity-overlay);
-    position: fixed;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .panel-53a6f33,
-  .panel_open-53a6f33 {
-    transition: none;
-  }
-}
-
-
-/* Keyboard 检查器编辑器：音阶演奏摘要、打开大键盘与 Web MIDI 输入设备；
-   根壳与标题样式由 shell.module.css 统一提供。 */
-
-.summary-aa20500 {
-  color: var(--color-content-0);
-}
-
-/* 主按钮：冰蓝描边与文字，悬停时提亮；宽度与最小高度由 Rust 侧下发。 */
-.open-aa20500 {
-  background: var(--color-background-2);
-  border: 1px solid var(--color-accent-1);
-  border-radius: var(--radius-0);
-  color: var(--color-accent-1);
-  font-size: var(--font-size-4);
-}
-
-.open-aa20500:hover {
-  background: var(--color-accent-0);
-  color: var(--color-content-2);
-}
-
-.midi-aa20500 {
-  border-top: var(--width-border) solid var(--color-border);
-  color: var(--color-content-0);
-}
-
-.label-aa20500 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.status-aa20500,
-.status_on-aa20500,
-.status_off-aa20500 {
-  font-size: var(--font-size-4);
-}
-
-/* 已启用提高文字亮度；未启用保持辅助色 */
-.status_on-aa20500 {
-  color: var(--color-accent-1);
-}
-
-.status_off-aa20500 {
-  color: var(--color-content-1);
-}
-
-/* 灯点的过渡与下方的 reduced-motion 覆盖成对存在：写进内联样式会盖过该覆盖，
-   因此过渡保留在此处，不随其余布局属性移入 css-style。 */
-.lamp-aa20500,
-.lamp_on-aa20500 {
-  background: var(--color-background-0);
-  border-color: var(--color-border);
-  box-shadow: inset 0 1px 2px var(--color-background-0);
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.lamp_on-aa20500 {
-  background: var(--color-accent-1);
-  border-color: var(--color-accent-1);
-  box-shadow: 0 0 6px var(--color-accent-1);
-}
-
-.toggle-aa20500 {
-  background: var(--color-background-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.toggle-aa20500:hover {
-  border-color: var(--color-accent-1);
-  color: var(--color-content-2);
-}
-
-.toggle-aa20500:disabled {
-  color: var(--color-content-0);
-}
-
-.select-aa20500 {
-  background: var(--color-background-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-0);
-  font-size: var(--font-size-4);
-}
-
-.select-aa20500:hover {
-  border-color: var(--color-content-1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lamp-aa20500,
-  .lamp_on-aa20500 {
-    transition: none;
-  }
+  /* 省略号所需：取值列收缩后裁掉超出一行的部分（截断与最小宽度见 info_row.rs）。 */
+  overflow: hidden;
 }
 
 
@@ -1574,8 +1121,7 @@
   color: var(--color-content-2);
 }
 
-/* 分组标签与音阶选项：未选中与选中各是一个完备类，与 control.module.css 的
-   `.choice_option` / `.choice_option_on` 同值。 */
+/* 分组标签与音阶选项：未选中与选中各是一个完备类，基类声明由选择器列表共享。 */
 .group-4e82341,
 .group_on-4e82341,
 .scale-4e82341,
@@ -1710,18 +1256,17 @@
 }
 
 
-/* Keyboard 节点迷你面板：音阶摘要与打开按钮 */
+/* Keyboard 节点迷你面板：音阶摘要、打开按钮与 Web MIDI 输入设备 */
 
 .keyboard-392da31 {
   border-top: var(--width-border) solid var(--color-border);
   color: var(--color-content-0);
 }
 
-/* 单行摘要；过长时由省略号截断，展开完整内容不属于面板职责。 */
+/* 单行摘要：布局与截断由 Rust 侧的类型化样式下发，这里只留 css-style 无类型化 API 的
+   overflow；展开完整内容不属于面板职责。 */
 .summary-392da31 {
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .scale-392da31 {
@@ -1754,20 +1299,86 @@
   color: var(--color-content-2);
 }
 
-
-/* Lissajous 检查器编辑器：图表外观复用 ui/lissajous.module.css，根壳与标题复用
-   shell.module.css，这里只声明越界描红与图例。 */
-
-/* 越界描红：两条轨迹任一越出量程即整图红框。用 outline 而非 border：border 会撑大盒尺寸，
-   红框出现或消失时挤动下方的读数与图例；outline 不参与布局，只描在盒外。 */
-.out_of_range-249de14 {
-  outline: 1px solid var(--color-danger);
+/* 设备区与上方演奏区之间画一条分隔线；纵向间距由 Rust 侧下发。 */
+.midi-392da31 {
+  border-top: var(--width-border) solid var(--color-border);
+  color: var(--color-content-0);
 }
 
-/* 两行图例：第一行音频轨迹、第二行控制轨迹，说明两条轨迹共用的坐标系。 */
-.legend-249de14 {
+/* 字段标签的字距由 Rust 侧的类型化样式下发（0.02em）。 */
+.label-392da31 {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
+}
+
+/* 设备名可能很长；溢出由 Rust 侧的 text-overflow: ellipsis 截断。
+   状态值与灯点各档一个完备类，元素只挂其中一个；本面板不产生错误语气。 */
+.status-392da31,
+.status_on-392da31,
+.status_off-392da31 {
+  font-size: var(--font-size-4);
+  overflow: hidden;
+}
+
+/* 已启用提高文字亮度；未启用保持辅助色。 */
+.status_on-392da31 {
+  color: var(--color-accent-1);
+}
+
+.status_off-392da31 {
+  color: var(--color-content-1);
+}
+
+/* 灯点的过渡与下方的 reduced-motion 覆盖成对存在：写进内联样式会盖过该覆盖，
+   因此过渡保留在此处，不随其余布局属性移入 css-style。 */
+.lamp-392da31,
+.lamp_on-392da31 {
+  background: var(--color-background-0);
+  border-color: var(--color-border);
+  box-shadow: inset 0 1px 2px var(--color-background-0);
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.lamp_on-392da31 {
+  background: var(--color-accent-1);
+  border-color: var(--color-accent-1);
+  box-shadow: 0 0 6px var(--color-accent-1);
+}
+
+.toggle-392da31 {
+  background: var(--color-background-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  color: var(--color-content-1);
+  font-size: var(--font-size-4);
+}
+
+.toggle-392da31:hover {
+  border-color: var(--color-accent-1);
+  color: var(--color-content-2);
+}
+
+.toggle-392da31:disabled {
+  color: var(--color-content-0);
+}
+
+.select-392da31 {
+  background: var(--color-background-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  color: var(--color-content-0);
+  font-size: var(--font-size-4);
+}
+
+.select-392da31:hover {
+  border-color: var(--color-content-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-392da31,
+  .lamp_on-392da31 {
+    transition: none;
+  }
 }
 
 
@@ -1872,111 +1483,14 @@
 }
 
 
-/* MidiOut 检查器编辑器：Web MIDI 启用、输出设备与状态；
-   根壳与标题样式由 shell.module.css 统一提供。
-   非主题属性只保留 css-style 无对应 API 的 overflow、font-variant-numeric，
-   以及需要媒体查询覆盖的过渡。 */
-
-.label-7c8d806 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-/* 设备名可能很长；text-overflow 在 Rust 侧，overflow 才能让省略号生效。
-   三档状态各是一个完备类，元素只挂其中一个。 */
-.status_on-7c8d806,
-.status_off-7c8d806,
-.status_error-7c8d806 {
-  font-size: var(--font-size-4);
-  overflow: hidden;
-}
-
-/* 已启用显示输出设备；仅浏览器拒绝授权时用危险色区分。 */
-.status_on-7c8d806 {
-  color: var(--color-accent-1);
-}
-
-.status_off-7c8d806 {
-  color: var(--color-content-1);
-}
-
-.status_error-7c8d806 {
-  color: var(--color-danger);
-}
-
-/* 过渡与 reduced-motion 覆盖依赖媒体查询，无法写进行内样式。 */
-.lamp-7c8d806,
-.lamp_on-7c8d806,
-.lamp_error-7c8d806 {
-  background: var(--color-background-0);
-  border-color: var(--color-border);
-  box-shadow: inset 0 1px 2px var(--color-background-0);
-  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-}
-
-.lamp_on-7c8d806 {
-  background: var(--color-accent-1);
-  border-color: var(--color-accent-1);
-  box-shadow: 0 0 6px var(--color-accent-1);
-}
-
-.lamp_error-7c8d806 {
-  background: var(--color-danger);
-  border-color: var(--color-danger);
-  box-shadow: 0 0 6px var(--color-danger);
-}
-
-.toggle-7c8d806 {
-  background: var(--color-background-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.toggle-7c8d806:hover {
-  border-color: var(--color-accent-1);
-  color: var(--color-content-2);
-}
-
-.toggle-7c8d806:disabled {
-  color: var(--color-content-0);
-}
-
-.select-7c8d806 {
-  background: var(--color-background-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-0);
-  font-size: var(--font-size-4);
-}
-
-.select-7c8d806:hover {
-  border-color: var(--color-content-1);
-}
-
-.hint-7c8d806 {
-  color: var(--color-danger);
-  font-size: var(--font-size-4);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lamp-7c8d806,
-  .lamp_on-7c8d806,
-  .lamp_error-7c8d806 {
-    transition: none;
-  }
-}
-
-
-/* MidiOut 节点迷你面板：Web MIDI 状态 */
+/* MidiOut 节点迷你面板：启用开关、Web MIDI 状态与输出设备 */
 
 .midi_out-9f982cc {
   border-top: var(--width-border) solid var(--color-border);
   color: var(--color-content-0);
 }
 
-/* 标签与状态值的字距由 status_row 的类型化样式下发（0.02em）。 */
+/* 标签与状态值的字距由 Rust 侧的类型化样式下发（0.02em）。 */
 .label-9f982cc {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
@@ -1991,7 +1505,7 @@
   overflow: hidden;
 }
 
-/* 已启用显示输出设备；失败时用危险色区分授权问题。 */
+/* 已启用显示输出设备；仅浏览器拒绝授权时用危险色区分。 */
 .status_on-9f982cc {
   color: var(--color-accent-1);
 }
@@ -2004,6 +1518,8 @@
   color: var(--color-danger);
 }
 
+/* 灯点的过渡与下方的 reduced-motion 覆盖成对存在：写进内联样式会盖过该覆盖，
+   因此过渡保留在此处，不随其余布局属性移入 css-style。 */
 .lamp-9f982cc,
 .lamp_on-9f982cc,
 .lamp_error-9f982cc {
@@ -2025,6 +1541,35 @@
   box-shadow: 0 0 6px var(--color-danger);
 }
 
+.toggle-9f982cc {
+  background: var(--color-background-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  color: var(--color-content-1);
+  font-size: var(--font-size-4);
+}
+
+.toggle-9f982cc:hover {
+  border-color: var(--color-accent-1);
+  color: var(--color-content-2);
+}
+
+.toggle-9f982cc:disabled {
+  color: var(--color-content-0);
+}
+
+.select-9f982cc {
+  background: var(--color-background-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  color: var(--color-content-0);
+  font-size: var(--font-size-4);
+}
+
+.select-9f982cc:hover {
+  border-color: var(--color-content-1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lamp-9f982cc,
   .lamp_on-9f982cc,
@@ -2034,78 +1579,64 @@
 }
 
 
-/* MidiPlayer 检查器编辑器：导入状态、片段信息、时钟状态、循环开关与重播；
-   来源输入框、选择文件按钮、装载状态与本机文件提示由 inspector 的 source 模块提供，
-   根壳、信息行、操作按钮与循环开关样式分别由 shell、inspector、control 模块提供。 */
-
-/* 导入状态行：进行中、成功与失败各是一个完备类，元素只挂其中一个。 */
-.status-df5045b,
-.status_ok-df5045b,
-.status_error-df5045b,
-.empty-df5045b {
-  font-size: var(--font-size-4);
-}
-
-.status-df5045b {
-  color: var(--color-content-1);
-}
-
-.status_ok-df5045b {
-  color: var(--color-accent-1);
-}
-
-.status_error-df5045b {
-  color: var(--color-danger);
-}
-
-.empty-df5045b {
-  color: var(--color-content-1);
-}
-
-/* 时钟状态：未播放、运行与异常各是一个完备类，元素只挂其中一个。 */
-.clock_idle-df5045b,
-.clock_running-df5045b,
-.clock_abnormal-df5045b {
-  font-size: var(--font-size-4);
-}
-
-.clock_idle-df5045b {
-  color: var(--color-content-1);
-}
-
-.clock_running-df5045b {
-  color: var(--color-accent-1);
-}
-
-.clock_abnormal-df5045b {
-  color: var(--color-danger);
-}
-
-/* 已播完：单次播放结束后的静默状态，与时钟状态并列显示。 */
-.finished-df5045b {
-  color: var(--color-content-1);
-}
-
-
-/* MidiPlayer 节点迷你面板：载入状态、周期数、音符数与打开编辑器 */
+/* MidiPlayer 节点迷你面板：装载与导入读数、时钟状态与提示；来源行与装载状态的样式由
+   source 模块提供，读数行由 info_row 模块提供，本文件只保留面板自身的主题色与字号。 */
 
 .midi_player-fa5e0b6 {
   border-top: var(--width-border) solid var(--color-border);
   color: var(--color-content-0);
 }
 
-.label-fa5e0b6 {
+.empty-fa5e0b6 {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
 
-.value-fa5e0b6 {
-  color: var(--color-accent-1);
+/* 导入进行中：与空态同色的中性提示。 */
+.status-fa5e0b6 {
+  color: var(--color-content-1);
   font-size: var(--font-size-4);
-  font-variant-numeric: tabular-nums;
 }
 
-.empty-fa5e0b6 {
+/* 导入成功：强调色，与成功装载的读数同一语气。 */
+.loaded-fa5e0b6 {
+  color: var(--color-accent-1);
+  font-size: var(--font-size-4);
+}
+
+/* 导入失败原因：危险色，与面板其它内联错误提示同一视觉口径。 */
+.error-fa5e0b6 {
+  color: var(--color-danger);
+  font-size: var(--font-size-4);
+}
+
+/* 已播完：单次播放结束后的静默提示，与重播按钮同行。 */
+.finished-fa5e0b6 {
+  color: var(--color-content-1);
+  font-size: var(--font-size-4);
+}
+
+/* 时钟状态：未播放、运行与异常各是一个完备类，元素只挂其中一个。 */
+.clock_idle-fa5e0b6,
+.clock_running-fa5e0b6,
+.clock_abnormal-fa5e0b6 {
+  font-size: var(--font-size-4);
+}
+
+.clock_idle-fa5e0b6 {
+  color: var(--color-content-1);
+}
+
+.clock_running-fa5e0b6 {
+  color: var(--color-accent-1);
+}
+
+.clock_abnormal-fa5e0b6 {
+  color: var(--color-danger);
+}
+
+/* 时钟异常提示行：中性辅助色；外边距与行高由 midi_player.rs 的 css-style 下发。 */
+.hint-fa5e0b6 {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
@@ -2220,6 +1751,11 @@
 .category_mixer-2f67a79 {
   background: var(--color-content-1);
   color: var(--color-content-1);
+}
+
+.category_compute-2f67a79 {
+  background: var(--color-accent-2);
+  color: var(--color-accent-2);
 }
 
 .category_output-2f67a79 {
@@ -2534,6 +2070,11 @@
   background: var(--color-content-1);
 }
 
+.category_compute-acf79f2 {
+  background: var(--color-accent-2);
+  box-shadow: 0 0 5px var(--color-accent-2);
+}
+
 .category_output-acf79f2 {
   background: var(--color-accent-1);
   box-shadow: 0 0 5px var(--color-accent-1);
@@ -2606,65 +2147,46 @@
 }
 
 
-/* NoteRecorder 检查器编辑器：音符数、周期数、按住跨度数、时钟状态与清空；
-   根壳、信息行与操作按钮样式分别由 shell、inspector 模块提供。 */
-
-/* 时钟状态：未播放、运行与异常各是一个完备类，元素只挂其中一个。 */
-.clock_idle-7f64eaf,
-.clock_running-7f64eaf,
-.clock_abnormal-7f64eaf {
-  font-size: var(--font-size-4);
-}
-
-.clock_idle-7f64eaf {
-  color: var(--color-content-1);
-}
-
-.clock_running-7f64eaf {
-  color: var(--color-accent-1);
-}
-
-.clock_abnormal-7f64eaf {
-  color: var(--color-danger);
-}
-
-/* 提示行：容量到顶用危险色，时钟异常用辅助色；两者都是完备类。 */
-.hint_full-7f64eaf,
-.hint_clock-7f64eaf {
-  font-size: var(--font-size-4);
-}
-
-.hint_full-7f64eaf {
-  color: var(--color-danger);
-}
-
-.hint_clock-7f64eaf {
-  color: var(--color-content-1);
-}
-
-
-/* NoteRecorder 节点迷你面板：已录音符数、时钟异常提示与清空 */
+/* NoteRecorder 节点迷你面板：只保留时钟状态与提示的主题色与字号。
+   读数行的标签与取值排版归共享的 info_row 构件，本文件不再重复声明。 */
 
 .note_recorder-75aeedf {
   border-top: var(--width-border) solid var(--color-border);
   color: var(--color-content-0);
 }
 
-.label-75aeedf {
+/* 时钟状态：未播放、运行与异常各是一个完备类，元素只挂其中一个。 */
+.clock_idle-75aeedf,
+.clock_running-75aeedf,
+.clock_abnormal-75aeedf {
+  font-size: var(--font-size-4);
+}
+
+.clock_idle-75aeedf {
   color: var(--color-content-1);
-  font-size: var(--font-size-4);
 }
 
-.value-75aeedf {
+.clock_running-75aeedf {
   color: var(--color-accent-1);
-  font-size: var(--font-size-4);
-  font-variant-numeric: tabular-nums;
 }
 
-/* 无时钟与静止都按异常色提示；未播放与正常时该 span 为空，不占可见文字。 */
-.clock-75aeedf {
+.clock_abnormal-75aeedf {
   color: var(--color-danger);
+}
+
+/* 提示行：容量到顶用危险色，时钟异常用辅助色；两者都是完备类。
+   外边距与行高由 note_recorder.rs 的 css-style 下发。 */
+.hint_full-75aeedf,
+.hint_clock-75aeedf {
   font-size: var(--font-size-4);
+}
+
+.hint_full-75aeedf {
+  color: var(--color-danger);
+}
+
+.hint_clock-75aeedf {
+  color: var(--color-content-1);
 }
 
 
@@ -2690,48 +2212,6 @@
 .close-b9d3d77:hover {
   border-color: var(--color-content-1);
   color: var(--color-content-2);
-}
-
-
-/* Output 检查器编辑器：主输出削波指示与复位；电平条复用 meter.module.css，
-   根壳与标题样式由 shell.module.css 统一提供。
-   `font-variant-numeric` 没有对应的 `css-style` 类型化 API，保留在样式表。 */
-
-/* 检查器削波指示：文字本身随削波状态变成危险色。
-   熄灭与点亮各是一个完备类，元素只挂其中一个。 */
-.output_clip-e618fbb,
-.output_clip_on-e618fbb {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.output_clip_on-e618fbb {
-  border-color: var(--color-danger);
-  box-shadow: 0 0 8px var(--color-danger);
-  color: var(--color-danger);
-}
-
-.output_reset-e618fbb {
-  background: var(--color-background-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.output_reset-e618fbb:hover {
-  border-color: var(--color-content-1);
-  color: var(--color-content-2);
-}
-
-/* 共享参数说明：主输出可有多份、参数只有一份。 */
-.output_hint-e618fbb {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-  line-height: 1.4;
-  margin: 0;
 }
 
 
@@ -2765,86 +2245,61 @@
 }
 
 
-/* Recorder 检查器编辑器：传输按钮、循环开关、波形与统计。
-   根壳与标题样式由 shell.module.css 统一提供。
-   非主题属性只保留 css-style 无类型化 API 的 outline 与 font-variant-numeric，
-   以及与 prefers-reduced-motion 成对存在、写进内联样式会盖过该覆盖的过渡。 */
+/* 节点设置窗口外壳：主题外观与 `css-style` 无法类型化的属性；尺寸、内边距与列布局由
+   overlay.rs 下发。遮罩底色由 index.css 的 `dialog::backdrop` 统一提供，浮层自身不再绘制遮罩。 */
 
-/* 传输按钮：空闲与两个运行模式各有一个完备类，元素只挂其中一个。 */
-.transport_button-afd6efa,
-.transport_record-afd6efa,
-.transport_play-afd6efa {
+.overlay-f094e35 {
+  background: var(--color-background-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  box-shadow: 0 14px 44px var(--color-background-0);
+  color: var(--color-content-0);
+  overflow-x: hidden;
+}
+
+/* 打开态才用 flex 布局：`display` 必须随 `<dialog>` 的 open 属性切换，
+   而 css-style 无法表达随属性切换的条件样式，故只有 display 写在这里，
+   其余列布局仍由 overlay.rs 的 css-style 给出。 */
+.overlay-f094e35[open] {
+  display: flex;
+}
+
+.header-f094e35 {
+  background: var(--color-background-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title-f094e35 {
+  color: var(--color-content-2);
+  font-family: var(--font);
+  font-size: var(--font-size-3);
+}
+
+/* 正文：内容高于面板时纵向滚动。滚动由外壳承担，内容模块只负责自身排版。 */
+.body-f094e35 {
+  overflow-y: auto;
+}
+
+/* 关闭按钮：外观与键盘浮层一致，尺寸由 overlay.rs 下发。 */
+.close-f094e35 {
   background: var(--color-background-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-0);
   color: var(--color-content-1);
   font-family: var(--font);
   font-size: var(--font-size-3);
-  transition:
-    border-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease;
 }
 
-.transport_button-afd6efa:hover,
-.transport_record-afd6efa:hover,
-.transport_play-afd6efa:hover {
+.close-f094e35:hover {
   border-color: var(--color-content-1);
   color: var(--color-content-2);
 }
 
-.transport_button-afd6efa:focus-visible,
-.transport_record-afd6efa:focus-visible,
-.transport_play-afd6efa:focus-visible {
-  outline: 1px solid var(--color-accent-1);
-  outline-offset: 1px;
-}
 
-/* 录音与播放是互斥的运行模式，用模式色标出音频线程当前所处的状态。 */
-.transport_record-afd6efa {
-  border-color: var(--color-danger);
-  box-shadow: 0 0 8px var(--color-danger);
-  color: var(--color-danger);
-}
-
-.transport_play-afd6efa {
-  border-color: var(--color-accent-1);
-  box-shadow: 0 0 8px var(--color-accent-0);
-  color: var(--color-content-2);
-}
-
-/* 状态值：三档完备类，基类声明由选择器列表共享。 */
-.value_record-afd6efa,
-.value_play-afd6efa,
-.value_idle-afd6efa {
-  color: var(--color-accent-1);
-  font-size: var(--font-size-4);
-  font-variant-numeric: tabular-nums;
-}
-
-/* 状态文字跟随实际模式：录音危险色、播放提亮、空闲保持辅助色。 */
-.value_record-afd6efa {
-  color: var(--color-danger);
-}
-
-.value_play-afd6efa {
-  color: var(--color-content-2);
-}
-
-.value_idle-afd6efa {
-  color: var(--color-content-0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .transport_button-afd6efa,
-  .transport_record-afd6efa,
-  .transport_play-afd6efa {
-    transition: none;
-  }
-}
-
-
-/* Recorder 节点迷你面板：录音/停止/播放按钮与模式灯 */
+/* Recorder 节点迷你面板：传输按钮、模式灯与状态取值。
+   读数行的标签与取值排版归 info_row，这里只保留状态三档的主题色；
+   非主题属性只保留 css-style 无类型化 API 的 outline 与 font-variant-numeric，
+   以及与 prefers-reduced-motion 成对存在、写进内联样式会盖过该覆盖的过渡。 */
 
 .recorder-509d689 {
   border-top: var(--width-border) solid var(--color-border);
@@ -2861,7 +2316,6 @@
   color: var(--color-content-1);
   font-family: var(--font);
   font-size: var(--font-size-4);
-  line-height: 1;
   transition:
     border-color 160ms ease,
     color 160ms ease,
@@ -2920,6 +2374,27 @@
   box-shadow: 0 0 7px var(--color-accent-1);
 }
 
+/* 读数：状态取值三档各是一个完备类，基类声明由选择器列表共享，元素只挂其中一个。 */
+.value_record-509d689,
+.value_play-509d689,
+.value_idle-509d689 {
+  font-size: var(--font-size-4);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 状态文字跟随实际模式：录音危险色、播放提亮、空闲保持中性色。 */
+.value_record-509d689 {
+  color: var(--color-danger);
+}
+
+.value_play-509d689 {
+  color: var(--color-content-2);
+}
+
+.value_idle-509d689 {
+  color: var(--color-content-0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button-509d689,
   .button_record-509d689,
@@ -2932,49 +2407,19 @@
 }
 
 
-/* Sampler 检查器编辑器：未载入采样提示。
-   波形样式在 waveform.module.css，来源输入框/选择文件按钮/装载状态在 source.module.css，
-   根壳与标题样式由 shell.module.css 提供。 */
-
-.empty-3af4ff9 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-
-/* Sampler 节点迷你面板：采样时长、声道与采样率 */
+/* Sampler 节点迷你面板：波形预览与采样元信息。
+   来源输入框/选择文件按钮/装载状态在 source.module.css，波形样式在 waveform.module.css，
+   读数行（标签与取值）在 info_row.module.css，纵向排布与间距写在 sampler.rs 的 css-style 链里。 */
 
 .sampler-9eb2e1b {
   border-top: var(--width-border) solid var(--color-border);
   color: var(--color-content-0);
 }
 
-/* 标签与空态字距由 sampler.rs 的 css-style 下发；这里只留主题色与字号。 */
-.label-9eb2e1b {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.value-9eb2e1b {
-  color: var(--color-accent-1);
-  font-size: var(--font-size-4);
-  font-variant-numeric: tabular-nums;
-}
-
-/* 标签与空态字距由 sampler.rs 的 css-style 下发；这里只留主题色与字号。 */
+/* 空态字距由 sampler.rs 的 css-style 下发；这里只留主题色与字号。 */
 .empty-9eb2e1b {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
-}
-
-
-/* Scope 检查器编辑器：波形与越界描红；根壳与标题样式由 shell.module.css 统一提供。
-   布局与图幅尺寸由 scope.rs 的 css-style 下发。 */
-
-/* 越界描红：音频或控制任一路越出量程即整图红框。用 outline 而非 border：border 会撑大盒
-   尺寸，红框出现或消失时挤动下方的读数；outline 不参与布局，只描在盒外。 */
-.out_of_range-2b64c51 {
-  outline: 1px solid var(--color-danger);
 }
 
 
@@ -3026,155 +2471,96 @@
 }
 
 
-/* Sequencer 检查器编辑器：十六步音高与门的网格。
-   根壳与标题样式由 shell.module.css 统一提供。
-   非主题属性只保留 css-style 无类型化 API 的 grid-template-columns、outline-offset
-   与 font-variant-numeric，以及与 prefers-reduced-motion 成对存在、写进内联样式会
-   盖过该覆盖的过渡。 */
+/* 节点设置窗口共享的分节标题与输入框：只保留主题外观；
+   标题内边距与输入框盒模型由 section.rs 的类型化样式下发。 */
 
-.grid-3592a53 {
-  /* 4 列铺满 16 步（4×4）；grid-template-columns 无 css-style 类型化 API。 */
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.step-3592a53 {
-  background: var(--color-background-1);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  box-shadow: inset 0 1px 0 var(--color-background-2);
-  color: var(--color-content-0);
-  transition:
-    border-color 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.step-3592a53:hover {
-  border-color: var(--color-content-1);
-}
-
-.step_index-3592a53 {
+.section-a8cd16a {
+  border-bottom: 1px solid var(--color-border);
   color: var(--color-content-1);
+  font-family: var(--font);
   font-size: var(--font-size-4);
-  font-variant-numeric: tabular-nums;
 }
 
-.pitch-3592a53 {
-  color: var(--color-accent-1);
-  font-size: var(--font-size-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.step_button-3592a53 {
-  background: var(--color-background-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-3);
-  transition:
-    border-color 160ms ease,
-    color 160ms ease;
-}
-
-.step_button-3592a53:hover {
-  border-color: var(--color-content-1);
-  color: var(--color-content-2);
-}
-
-.step_button-3592a53:focus-visible,
-.step_button-3592a53:focus-visible,
-.gate-3592a53:focus-visible,
-.gate_on-3592a53:focus-visible {
-  outline: 1px solid var(--color-accent-1);
-  outline-offset: 1px;
-}
-
-/* 门按钮：关与开各是一个完备类，元素只挂其中一个。 */
-.gate-3592a53,
-.gate_on-3592a53 {
-  background: var(--color-background-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-0);
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-  transition:
-    border-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.gate-3592a53:hover,
-.gate_on-3592a53:hover {
-  border-color: var(--color-content-1);
-  color: var(--color-content-2);
-}
-
-.gate_on-3592a53 {
-  border-color: var(--color-accent-1);
-  box-shadow: 0 0 8px var(--color-accent-0);
-  color: var(--color-content-2);
-}
-
-.gate_lamp-3592a53 {
+.field-a8cd16a {
   background: var(--color-background-0);
-  border-color: var(--color-border);
-  box-shadow: inset 0 1px 2px var(--color-background-0);
-  transition:
-    background 160ms ease,
-    border-color 160ms ease,
-    box-shadow 160ms ease;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  color: var(--color-content-2);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
 }
 
-.gate_on-3592a53 .gate_lamp-3592a53 {
-  background: var(--color-accent-1);
+.field-a8cd16a:focus {
   border-color: var(--color-accent-1);
-  box-shadow: 0 0 5px var(--color-accent-1);
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .step-3592a53,
-  .step_button-3592a53,
-  .gate-3592a53,
-  .gate_on-3592a53,
-  .gate_lamp-3592a53 {
-    transition: none;
-  }
+  /* outline 无 css-style 类型化 API；聚焦高亮由边框承担。 */
+  outline: none;
 }
 
 
-/* Sequencer 节点迷你面板：十六步音高柱与门灯 */
+/* 节点设置窗口的音序器内容：主题外观，以及 `css-style` 无类型化 API 的横向滚动。
+   列宽、列内间距、滚动容器的排布与底部操作行由 sequencer.rs 的 css-style 下发。 */
+
+/* 根容器的文本色是主题基线：列内各控件都自带颜色，这里只保证未显式设色的后代
+   （例如浏览器的默认光标文本）不继承到页面外层的颜色。 */
+.sequencer-c2fc92f {
+  color: var(--color-content-0);
+}
+
+/* 步列容器：每步一列横向并排，列数超出容器宽度时横向滚动。
+   overflow 无 css-style 类型化 API；只声明横向后，纵向按 overflow 规则计算为 auto，窗口
+   被压到比列高更矮时列内容仍可滚动到，不会被裁掉。 */
+.steps-c2fc92f {
+  overflow-x: auto;
+}
+
+/* 每步一列：窗口背景之上的卡片体，列宽与内边距由 sequencer.rs 下发。 */
+.step-c2fc92f {
+  background: var(--color-background-0);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+}
+
+/* 步号：列头，压暗以免与音名争夺视觉重心。 */
+.number-c2fc92f {
+  color: var(--color-content-1);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
+}
+
+/* 音名：列内最亮的一行文字，音高增减按钮紧随其后。 */
+.name-c2fc92f {
+  color: var(--color-content-2);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
+}
+
+
+/* Sequencer 节点迷你面板：每步一行的门点、音高横条与步号。
+   非主题属性只保留与 prefers-reduced-motion 成对存在、写进内联样式会盖过该覆盖的过渡；
+   行排布、尺寸与间距由 sequencer.rs 的 css-style 下发。 */
 
 .sequencer-243cc55 {
   border-top: var(--width-border) solid var(--color-border);
-  color: var(--color-content-0);
-
-  /* grid-template-columns 无 css-style 类型化 API */
-  grid-template-columns: repeat(16, minmax(0, 1fr));
 }
 
-/* 步骤：开门与关门各是一个完备类，基类声明由选择器列表共享。 */
-.step-243cc55,
-.step_off-243cc55 {
-  color: var(--color-content-0);
-}
-
+/* 音高横条轨道：凹槽底色，横条在其内按音高比例铺开。 */
 .bar_track-243cc55 {
   background: var(--color-background-0);
   border-radius: var(--radius-0);
   box-shadow: inset 0 1px 2px var(--color-background-0);
 }
 
+/* 音高横条：长度由音高决定，门开时发亮。
+   关门时背景在渐变与纯色之间切换、不可插值，因此只过渡长度与阴影。 */
 .bar-243cc55 {
-  background: linear-gradient(0deg, var(--color-accent-0), var(--color-accent-1));
+  background: linear-gradient(90deg, var(--color-accent-0), var(--color-accent-1));
   border-radius: var(--radius-0);
   box-shadow: 0 0 4px var(--color-accent-0);
-  transition: height 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  transition: width 180ms ease, box-shadow 180ms ease;
 }
 
-.step_off-243cc55 .bar-243cc55 {
-  background: var(--color-content-1);
-  box-shadow: none;
-}
-
+/* 门点：门开时点亮，与音高横条同一行。 */
 .gate-243cc55 {
   background: var(--color-accent-1);
   border-color: var(--color-accent-1);
@@ -3182,10 +2568,24 @@
   transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
 
+/* 步号：行尾的固定列，压暗以免与音高横条争夺视觉重心。 */
+.number-243cc55 {
+  color: var(--color-content-1);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
+}
+
+/* 关门态：类只作子元素规则的父选择器，同一行里的横条与门点规则自行压暗。
+   横条改用边框色而不是正文色：正文色比渐变左端更亮，横条一长反而比门开的横条显眼。 */
+.step_off-243cc55 .bar-243cc55 {
+  background: var(--color-border);
+  box-shadow: 0 0 0 var(--color-background-0);
+}
+
 .step_off-243cc55 .gate-243cc55 {
   background: var(--color-background-0);
   border-color: var(--color-border);
-  box-shadow: none;
+  box-shadow: 0 0 0 var(--color-background-0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3196,94 +2596,50 @@
 }
 
 
-/* SoundFont加载器检查器编辑器：预设下拉、已载入状态与播放提示。
-   来源输入框、选择文件按钮与装载状态由 source.module.css 统一提供，根壳与标题样式由
-   shell.module.css 提供。 */
-
-.label-88bd633 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.select-88bd633 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.status-88bd633,
-.hint-88bd633 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-.empty-88bd633 {
-  color: var(--color-content-1);
-  font-size: var(--font-size-4);
-}
-
-
-/* SoundFont加载器节点迷你面板：字体名、预设名与加载状态 */
+/* SoundFont加载器节点迷你面板：来源行、装载状态、读取数、预设下拉与清空资源 */
 
 .sf3-73477bd {
   border-top: var(--width-border) solid var(--color-border);
   color: var(--color-content-0);
 }
 
-/* 标签与空态字距由 sf3.rs 的 css-style 下发；这里只留主题色与字号。 */
+/* 预设行的字段标签；这里只留主题色与字号。 */
 .label-73477bd {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
 
-.value-73477bd {
-  color: var(--color-accent-1);
-  font-size: var(--font-size-4);
-  font-variant-numeric: tabular-nums;
-}
-
-/* 标签与空态字距由 sf3.rs 的 css-style 下发；这里只留主题色与字号。 */
+/* 空态字距由 sf3.rs 的 css-style 下发；这里只留主题色与字号。 */
 .empty-73477bd {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
 
-
-/* 编辑器外壳：节点类型专属检查器编辑器共用的根容器与标题档位。
-   外壳构造器在 `shell.rs`，其样式与编辑器一同放在本目录；
-   外边距、纵向排布、gap 与标题字距属于布局，写在 `shell.rs` 的 `css-style` 链里，
-   这里只保留主题变量与 `css-style` 无类型化 API 的标题下边框。 */
-
-.editor-beb1e11 {
-  color: var(--color-content-0);
+.select-73477bd {
+  color: var(--color-content-1);
+  font-size: var(--font-size-4);
 }
 
-/* 编辑器标题：常规与紧凑两档各是一个完备类，元素只挂其中一个。 */
-.title-beb1e11,
-.title_compact-beb1e11 {
-  color: var(--color-content-2);
-  font-family: var(--font);
-  font-size: var(--font-size-3);
-}
-
-/* 紧凑标题档位（`Heading::Compact`）：小一档字号、辅助色、下边框。 */
-.title_compact-beb1e11 {
-  border-bottom: 1px solid var(--color-border);
+.hint-73477bd {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
 
 
-/* 外部资源来源的检查器共用控件：路径输入框、选择文件按钮、装载状态与本机文件提示。
-   三个资源编辑器共用同一份来源控件样式；根壳与标题样式由 shell.module.css 统一提供。 */
+/* 节点面板的外部资源来源控件：路径输入框、选择文件按钮、装载状态与本机文件提示。
+   三个资源面板共用同一份来源控件样式；输入框、状态与提示的布局由 source.rs 的 css-style
+   下发，本文件只保留主题色与字号。装载失败的原因行用本模块的 `.error`，
+   与面板其它内联错误的视觉口径一致。 */
 
-.address-4cf04ea,
-.status-4cf04ea,
-.empty-4cf04ea {
+.address-f7af236,
+.status-f7af236,
+.local_hint-f7af236 {
   color: var(--color-content-1);
   font-size: var(--font-size-4);
 }
 
-.error-4cf04ea {
+/* 内联错误：危险色，与面板其它内联错误提示同一视觉口径。 */
+.error-f7af236 {
   color: var(--color-danger);
   font-size: var(--font-size-4);
 }
@@ -3321,6 +2677,15 @@
 
 .counts-c2988f6 {
   border-left: 1px solid var(--color-border);
+}
+
+
+/* Switch 节点迷你面板：面板分隔线与文字色；留白由 switch.rs 的 css-style、
+   大开关尺寸由 control/toggle.rs 的类型化样式下发。 */
+
+.switch-77acc9d {
+  border-top: var(--width-border) solid var(--color-border);
+  color: var(--color-content-0);
 }
 
 
@@ -3527,13 +2892,8 @@
   overflow: hidden;
 }
 
-/* 画布与检查器并排；min-height/min-width 由 Rust 负责 */
-.middle-f717b43 {
-  overflow: hidden;
-}
-
 /* 操作按钮：普通与危险各是一个完备类，元素只挂其中一个。
-   检查器与节点面板的共用操作按钮使用这两个类，见 `ui::action_button`。 */
+   节点面板与节点设置窗口的共用操作按钮使用这两个类，见 `ui::action_button`。 */
 .action-f717b43,
 .action_danger-f717b43 {
   background: var(--color-background-2);
@@ -3569,7 +2929,7 @@
 /* Waveform 波形预览：主题变量，以及 `css-style` 没有类型化 API 的 `overflow`
    与 SVG 绘制属性（`fill` / `stroke-*` / `vector-effect`）。布局见 waveform.rs。 */
 
-.waveform-8b8184e {
+.waveform-2bf826a {
   background: var(--color-background-0);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-0);
@@ -3577,7 +2937,7 @@
   overflow: hidden;
 }
 
-.waveform_path-8b8184e {
+.waveform_path-2bf826a {
   fill: none;
   stroke: var(--color-accent-1);
   stroke-linecap: round;
@@ -3586,11 +2946,34 @@
   vector-effect: non-scaling-stroke;
 }
 
-.waveform_center-8b8184e {
+.waveform_center-2bf826a {
   stroke: var(--color-border);
   stroke-dasharray: 3 3;
   stroke-width: 0.8;
   vector-effect: non-scaling-stroke;
+}
+
+
+/* 节点设置按钮：打开该节点的详细设置窗口。
+   容器的内边距、按钮宽度与最小高度由 window_button.rs 的类型化样式下发。 */
+
+.window_button-5ee8a95 {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-content-0);
+}
+
+/* 整行按钮：外观与键盘节点面板的打开按钮一致。 */
+.open-5ee8a95 {
+  background: var(--color-background-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-0);
+  color: var(--color-content-1);
+  font-size: var(--font-size-4);
+}
+
+.open-5ee8a95:hover {
+  border-color: var(--color-accent-1);
+  color: var(--color-content-2);
 }
 
 
