@@ -199,11 +199,13 @@
   gap: var(--spacing-0);
   overflow-x: hidden;
   overflow-y: auto;
+  scrollbar-width: auto;
 }
 
 .gallery-8b18208 img {
   border-radius: 0;
 }
+
 
 .download_button-22c8b18 {
   gap: var(--spacing-0);
@@ -1171,9 +1173,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* 键面三态各是一个完备类；按下态只改底色、边线与内发光，不做位移。 */
+/* 键面五态各是一个完备类；按下态只改底色、边线与内发光，不做位移；输入按住态额外在键外
+   发光，与按下态互不替代。 */
 .key-4e82341,
 .key_pressed-4e82341,
+.key_glowing-4e82341,
+.key_pressed_glowing-4e82341,
 .key_disabled-4e82341 {
   background: var(--color-background-2);
   border: 1px solid var(--color-border);
@@ -1188,6 +1193,21 @@
   border-color: var(--color-accent-1);
   box-shadow: inset 0 0 8px var(--color-accent-0);
   color: var(--color-content-2);
+}
+
+.key_glowing-4e82341 {
+  border-color: var(--color-accent-1);
+  box-shadow:
+    0 0 12px 2px var(--color-accent-1),
+    inset 0 0 8px var(--color-accent-1);
+}
+
+.key_pressed_glowing-4e82341 {
+  background: var(--color-accent-0);
+  border-color: var(--color-accent-1);
+  box-shadow:
+    0 0 12px 2px var(--color-accent-1),
+    inset 0 0 8px var(--color-accent-0);
 }
 
 /* 禁用态的不透明度由全局 `button:disabled` 提供；`pointer-events` 让悬停提亮不生效。 */
@@ -1246,6 +1266,8 @@
 @media (prefers-reduced-motion: reduce) {
   .key-4e82341,
   .key_pressed-4e82341,
+  .key_glowing-4e82341,
+  .key_pressed_glowing-4e82341,
   .key_disabled-4e82341,
   .group-4e82341,
   .group_on-4e82341,
@@ -1400,9 +1422,11 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* 辉光 filter 由 ui/lively.rs 的 LineGlow 按输入源读数写入，颜色取 currentColor，因此与
+   连线类一样把轨迹本色声明为 color；本体描边仍由 stroke 给出。 */
 .lissajous_audio-cfe40dc {
+  color: var(--color-accent-1);
   fill: none;
-  filter: drop-shadow(0 0 3px var(--color-accent-0));
   stroke: var(--color-accent-1);
   stroke-linejoin: round;
   stroke-width: 1.2;
@@ -1410,6 +1434,7 @@
 }
 
 .lissajous_control-cfe40dc {
+  color: var(--color-accent-2);
   fill: none;
   stroke: var(--color-accent-2);
   stroke-dasharray: 2 3;
@@ -2438,9 +2463,11 @@
   vector-effect: non-scaling-stroke;
 }
 
+/* 辉光 filter 由 ui/lively.rs 的 LineGlow 按输入源读数写入，颜色取 currentColor，因此与
+   连线类一样把线条本色声明为 color；本体描边仍由 stroke 给出。 */
 .scope_audio-333a9bc {
+  color: var(--color-accent-1);
   fill: none;
-  filter: drop-shadow(0 0 3px var(--color-accent-0));
   stroke: var(--color-accent-1);
   stroke-linejoin: round;
   stroke-width: 1.2;
@@ -2448,6 +2475,7 @@
 }
 
 .scope_control-333a9bc {
+  color: var(--color-accent-2);
   fill: none;
   stroke: var(--color-accent-2);
   stroke-dasharray: 2 3;
@@ -2498,10 +2526,10 @@
 }
 
 
-/* 节点设置窗口的音序器内容：主题外观，以及 `css-style` 无类型化 API 的横向滚动。
-   列宽、列内间距、滚动容器的排布、滑块几何与标签行布局由 sequencer.rs 与
-   sequencer/slider.rs 的 css-style 下发；步列文字字号由主题字号档位 `--font-size-4` 下发；
-   滑块主题类沿用 ui/control.module.css 的视觉基线。 */
+/* 节点设置窗口的音序器内容：主题外观、步列容器的横向滚动与可见滚动条。
+   列宽（7.5rem，对应 --size-0）、列高（12rem，对应 --size-1）、列内间距、滚动容器的排布、
+   滑块几何与步值布局由 sequencer.rs 与 ui/sequencer_slider.rs 的 css-style 下发；步列文字
+   字号由主题字号档位 `--font-size-4` 下发；步值滑块主题类在 ui/sequencer_slider.module.css。 */
 
 /* 根容器的文本色是主题基线：列内各控件都自带颜色，这里只保证未显式设色的后代
    （例如浏览器的默认光标文本）不继承到页面外层的颜色。 */
@@ -2510,57 +2538,114 @@
 }
 
 /* 步列容器：每步一列横向并排，列数超出容器宽度时横向滚动。
+   全局 index.css 用 `* { scrollbar-width: none }` 与 `::-webkit-scrollbar { display: none }`
+   隐藏所有滚动条，这里用更高优先级的类规则恢复步列容器的可见滚动条（与上传预览的
+   preview.module.css 做法一致）。
    overflow 无 css-style 类型化 API；只声明横向后，纵向按 overflow 规则计算为 auto，窗口
    被压到比列高更矮时列内容仍可滚动到，不会被裁掉。 */
 .steps-c2fc92f {
   overflow-x: auto;
+  scrollbar-width: auto;
 }
 
-/* 每步一列：窗口背景之上的卡片体，列宽与内边距由 sequencer.rs 下发。 */
+.steps-c2fc92f::-webkit-scrollbar {
+  display: block;
+}
+
+/* 每步一列：窗口背景之上的卡片体，列宽、列高与内边距由 sequencer.rs 下发。 */
 .step-c2fc92f {
   background: var(--color-background-0);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-0);
 }
 
-/* 步列内的文字沿用主题字体与最小字号档位；步号、标签与读数的颜色各自区分层次。 */
-.number-c2fc92f,
-.label-c2fc92f,
-.readout-c2fc92f {
+/* 步号：列顶，沿用主题字体与最小字号档位，压暗以免与步值控件争夺视觉重心。 */
+.number-c2fc92f {
+  color: var(--color-content-1);
   font-family: var(--font);
   font-size: var(--font-size-4);
 }
 
-/* 步号：列头，压暗以免与滑块读数争夺视觉重心。 */
-.number-c2fc92f {
-  color: var(--color-content-1);
+
+/* Sequencer 节点迷你面板：每步一行的左侧下一步标记、音高滑条与右侧力度圆点。
+   非主题属性只保留与 prefers-reduced-motion 成对存在、写进内联样式会盖过该覆盖的过渡；
+   行排布、尺寸、定位与不透明度由 sequencer.rs 的 css-style 下发；音高滑条与音名示值主题类
+   在 ui/sequencer_slider.module.css。 */
+
+.sequencer-243cc55 {
+  border-top: var(--width-border) solid var(--color-border);
 }
 
-/* 步值标签：音高 / 力度，沿用辅助色。 */
-.label-c2fc92f {
-  color: var(--color-content-1);
+/* 下一步标记：左侧固定列里的播放指针，accent 色带微光。 */
+.marker-243cc55 {
+  color: var(--color-accent-1);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
+  text-shadow: 0 0 4px var(--color-accent-1);
 }
 
-/* 步值读数：列内最亮的文字，音名与百分比同一层级。 */
-.readout-c2fc92f {
+/* 力度圆点的灰色底层：力度为零时只显示这一层。 */
+.velocity_base-243cc55 {
+  background: var(--color-content-1);
+  border-color: var(--color-content-1);
+}
+
+/* 力度圆点的蓝色覆盖层：不透明度由力度线性下发，叠加在灰色底层上。 */
+.velocity_fill-243cc55 {
+  background: var(--color-accent-1);
+  border-color: var(--color-accent-1);
+  box-shadow: 0 0 5px var(--color-accent-1);
+  transition: opacity 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .velocity_fill-243cc55 {
+    transition: none;
+  }
+}
+
+
+/* 音序器步值滑块：主题外观（节点面板与节点设置窗口共用）。
+   布局、尺寸、间距与滑块几何由 sequencer_slider.rs 的 css-style 下发；滑块主题类沿用
+   ui/control.module.css 的视觉基线；文字字号由主题字号档位 `--font-size-4` 下发。 */
+
+/* 力度标签：沿用辅助色。 */
+.label-9d7c2a5 {
+  color: var(--color-content-1);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
+}
+
+/* 力度读数：百分比取滑块组内较亮的文字。 */
+.readout-9d7c2a5 {
   color: var(--color-content-2);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
 }
 
-/* ---------- 步值滑块 ---------- */
+/* 音高音名示值槽：沿用标准参数滑条示值的外观，颜色取强调色、字号取最小档位；超宽音名在槽内
+   省略号截断（text-overflow 由 Rust 下发），overflow 无 css-style 类型化 API，留在样式表。 */
+.pitch_readout-9d7c2a5 {
+  color: var(--color-accent-1);
+  font-family: var(--font);
+  font-size: var(--font-size-4);
+  overflow: hidden;
+}
+
 /* 轨道、凹槽、填充与圆头的主题外观沿用 ui/control.module.css；border-radius 与 outline 含主题
    变量或伪类，pointer-events 与 touch-action 无 css-style 类型化 API，留在样式表。 */
-.slider_track-c2fc92f {
+.slider_track-9d7c2a5 {
   border-radius: var(--radius-0);
   outline: none;
   touch-action: none;
 }
 
-.slider_track-c2fc92f:focus-visible {
+.slider_track-9d7c2a5:focus-visible {
   outline: 1px solid var(--color-accent-1);
   outline-offset: 2px;
 }
 
-.slider_groove-c2fc92f {
+.slider_groove-9d7c2a5 {
   background: var(--color-background-0);
   border-radius: var(--radius-0);
   box-shadow:
@@ -2568,14 +2653,14 @@
     0 1px 0 var(--color-border);
 }
 
-.slider_fill-c2fc92f {
+.slider_fill-9d7c2a5 {
   background: linear-gradient(90deg, var(--color-accent-0), var(--color-accent-1));
   border-radius: var(--radius-0);
   box-shadow: 0 0 5px var(--color-accent-0);
   pointer-events: none;
 }
 
-.slider_thumb-c2fc92f {
+.slider_thumb-9d7c2a5 {
   background: linear-gradient(180deg, var(--color-content-2), var(--color-accent-1));
   border: 1px solid var(--color-accent-1);
   border-radius: var(--radius-0);
@@ -2589,75 +2674,24 @@
   pointer-events: none;
 }
 
-.slider_track-c2fc92f:hover .slider_thumb-c2fc92f {
+.slider_track-9d7c2a5:hover .slider_thumb-9d7c2a5 {
   filter: brightness(1.12);
   box-shadow:
     0 0 9px var(--color-accent-1),
     inset 0 0 2px var(--color-background-0);
 }
 
-.slider_track-c2fc92f:active .slider_thumb-c2fc92f {
+.slider_track-9d7c2a5:active .slider_thumb-9d7c2a5 {
   transform: scale(1.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slider_thumb-c2fc92f {
+  .slider_thumb-9d7c2a5 {
     transition: none;
   }
 
-  .slider_track-c2fc92f:active .slider_thumb-c2fc92f {
+  .slider_track-9d7c2a5:active .slider_thumb-9d7c2a5 {
     transform: none;
-  }
-}
-
-
-/* Sequencer 节点迷你面板：每步一行的门点、音名与下一步标记。
-   非主题属性只保留与 prefers-reduced-motion 成对存在、写进内联样式会盖过该覆盖的过渡；
-   行排布、尺寸与间距由 sequencer.rs 的 css-style 下发。 */
-
-.sequencer-243cc55 {
-  border-top: var(--width-border) solid var(--color-border);
-}
-
-/* 门点：门开时点亮，与音名同一行。 */
-.gate-243cc55 {
-  background: var(--color-accent-1);
-  border-color: var(--color-accent-1);
-  box-shadow: 0 0 5px var(--color-accent-1);
-  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-/* 音名：行内主读数，门开时发亮。 */
-.name-243cc55 {
-  color: var(--color-content-2);
-  font-family: var(--font);
-  font-size: var(--font-size-4);
-  transition: color 180ms ease;
-}
-
-/* 下一步标记：右侧固定列里的播放指针，accent 色带微光。 */
-.marker-243cc55 {
-  color: var(--color-accent-1);
-  font-family: var(--font);
-  font-size: var(--font-size-4);
-  text-shadow: 0 0 4px var(--color-accent-1);
-}
-
-/* 关门态：类只作子元素规则的父选择器，同一行里的音名与门点规则自行压暗。 */
-.step_off-243cc55 .name-243cc55 {
-  color: var(--color-content-1);
-}
-
-.step_off-243cc55 .gate-243cc55 {
-  background: var(--color-background-0);
-  border-color: var(--color-border);
-  box-shadow: 0 0 0 var(--color-background-0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gate-243cc55,
-  .name-243cc55 {
-    transition: none;
   }
 }
 
